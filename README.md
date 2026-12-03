@@ -38,13 +38,12 @@ SDK, and Postman inputs Asana-only. App Components retain their separate file.
 `command.yaml`, plus `manifest.json`. These documentation inputs are public and
 are separate from the files consumed by SDK and Postman generation.
 
-Live API reference publication runs in this repository. Codez maintains and
-exports the standalone `readme_publisher/` bundle with each artifact update;
-Codez PR previews use the same implementation. Only runtime modules and the
-dependency list are exported. Behavioral tests stay in Codez; this repository
-checks the exported entry point and manual build handoff. The publisher uploads all
-non-Asana products and preserves existing page URLs and manual content before
-updating the Asana reference. Interrupted migrations stop for reconciliation.
+This repository maintains and tests `readme_publisher/` and runs live API
+reference publication. Codez generates and exports the specifications only.
+Codez PR previews check out this repository's latest `master` and run the same
+publisher against the PR's generated files. The publisher preserves existing
+page URLs and manual content before updating the Asana reference. Interrupted
+migrations stop for reconciliation.
 
 Before Codez exports the first manifest, the workflow continues publishing
 `defs/asana_oas.yaml`. Once `docs/manifest.json` exists, only the manifest path
@@ -56,5 +55,6 @@ Codez export refuses a checkout without the companion publisher installed.
 
 To add products, update the product registry and tag metadata in Codez. The
 manifest drives this workflow without product-specific workflow edits. Consumer
-allowlists remain an independent decision. The publisher bundle and `docs/`
-are generated outputs; update their Codez source rather than editing the copies.
+allowlists remain an independent decision. The `docs/` files are generated outputs;
+update their Codez source.
+Publisher changes and tests belong in this repository.
