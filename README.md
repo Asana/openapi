@@ -40,7 +40,9 @@ are separate from the files consumed by SDK and Postman generation.
 
 Live API reference publication runs in this repository. Codez maintains and
 exports the standalone `readme_publisher/` bundle with each artifact update;
-Codez PR previews use the same implementation. The publisher uploads all
+Codez PR previews use the same implementation. Only runtime modules and the
+dependency list are exported. Behavioral tests stay in Codez; this repository
+checks the exported entry point and manual build handoff. The publisher uploads all
 non-Asana products and preserves existing page URLs and manual content before
 updating the Asana reference. Interrupted migrations stop for reconciliation.
 
