@@ -7848,6 +7848,20 @@ components:
                 Omit this input to create a top-level comment.
               type: string
               example: '12345'
+    StoryUpdateRequest:
+      allOf:
+        - $ref: '#/components/schemas/StoryRequest'
+        - type: object
+          properties:
+            reactions:
+              description: >-
+                Emoji reactions to add or remove on the story, attributed to
+                the authenticated user. Reactions from other users are not
+                affected. Returns `400` if an emoji is invalid, or adding an emoji
+                would exceed the maximum number of unique emojis on the story.
+              type: array
+              items:
+                $ref: '#/components/schemas/ReactionRequest'
     StoryResponse:
       allOf:
         - $ref: '#/components/schemas/StoryBase'
@@ -11324,6 +11338,26 @@ components:
         user:
           $ref: '#/components/schemas/UserCompact'
           readOnly: true
+    ReactionRequest:
+      type: object
+      description: >-
+        An emoji reaction to add or remove for the authenticated user.
+      required:
+        - emoji
+        - reacted
+      properties:
+        emoji:
+          description: >-
+            The emoji to react with, including any skin tone modifier. Must be a
+            valid emoji from the currently supported emoji version.
+          type: string
+          example: 🎉
+        reacted:
+          description: >-
+            `true` adds the reaction; `false` removes it. Only the authenticated
+            user's own reaction is removed.
+          type: boolean
+          example: true
     ReactionSummaryItemCompact:
       type: object
       description: A summary of an emoji reaction on an object.
@@ -51981,7 +52015,7 @@ paths:
       description: |-
         <b>Required scope: </b><code>stories:write</code>
 
-        Updates the story and returns the full record for the updated story. Only comment stories can have their text updated, and only comment stories and attachment stories can be pinned. Only one of `text` and `html_text` can be specified.
+        Updates the story and returns the full record for the updated story. Only comment stories can have their text updated, and only comment stories and attachment stories can be pinned. Only one of `text` and `html_text` can be specified. Use `reactions` to add or remove the authenticated user's emoji reactions on the story.
       tags:
         - Stories
       operationId: updateStory
@@ -52303,7 +52337,7 @@ paths:
               type: object
               properties:
                 data:
-                  $ref: '#/components/schemas/StoryRequest'
+                  $ref: '#/components/schemas/StoryUpdateRequest'
       responses:
         200:
           description: Successfully retrieved the specified story.
