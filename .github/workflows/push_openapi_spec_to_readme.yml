@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: '22.23.4'
       - name: Install publisher dependencies
-        run: pip install -r readme_publisher/requirements.txt
+        run: pip install -r readme_publisher/dependencies.txt
       - name: Test the publisher bundle
         run: python -m unittest discover -s readme_publisher/tests -p 'test_*.py'
       - name: Authenticate to AWS

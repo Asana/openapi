@@ -15,9 +15,13 @@ for PR previews. The package has no Codez imports or private runtime dependencie
 imports are relative so the bundle works under both repository layouts.
 
 ```sh
+python -m pip install -r readme_publisher/dependencies.txt
 python -m readme_publisher --version 1.1 --manifest docs/manifest.json
 python -m unittest discover -s readme_publisher/tests -p 'test_*.py'
 ```
+
+Keep the module entry point and dependency-list path compatible with the public
+workflow; changing those interfaces requires a companion update.
 
 The version 1 manifest lists product slugs and relative YAML filenames. Each
 product is uploaded to its stable `<slug>.json` ReadMe definition. All non-Asana
