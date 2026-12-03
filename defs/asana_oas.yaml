@@ -8939,7 +8939,7 @@ components:
             memberships:
               description: >-
                 <p><strong style={{ color: "#4573D2" }}>Full object requires scope:
-                </strong><code>projects:read</code>, <code>project_sections:read</code></p>
+                </strong><code>projects:read</code></p>
 
 
                 *Create-only*. Array of projects this task is associated with and
@@ -9617,7 +9617,7 @@ components:
             effective_memberships:
               description: >-
                 <p><strong style={{ color: "#4573D2" }}>Full object requires scope:
-                </strong><code>projects:read</code>, <code>project_sections:read</code></p>
+                </strong><code>projects:read</code></p>
 
 
                 Opt-in, read-only. The union of direct and inherited memberships for
@@ -9990,9 +9990,9 @@ components:
                 - $ref: '#/components/schemas/TimePeriodCompact'
                 - nullable: true
     TimePeriodCompact:
-      description: "<p><strong style={{ color: \"#4573D2\" }}>Full object requires
-        scope: </strong><code>time_periods:read</code></p>\n\nA generic Asana Resource,
-        containing a globally unique identifier."
+      description: "<p><strong style={{ color: \"#4573D2\" }}>Full object is not available
+        with standard granular scopes</strong></p>\n\nA generic Asana Resource, containing
+        a globally unique identifier."
       type: object
       properties:
         gid:
@@ -13326,7 +13326,8 @@ components:
             tasks:read: View access to tasks
             tasks:write: Create and modify access to tasks
             tasks:delete: Delete access to tasks
-            task_custom_types:read: View access to task custom types
+            task_custom_types:read: Deprecated; available only to apps already using
+              this scope
             task_templates:read: View access to task templates
             team_memberships:read: View access to team memberships
             portfolios:read: View access to portfolios
@@ -13365,6 +13366,7 @@ components:
             webhooks:write: Create and modify access to webhooks
             webhooks:delete: Delete access to webhooks
             workspaces:read: View access to workspaces
+            workspaces.typeahead:read: Search workspace resources using typeahead
 paths:
   /access_requests:
     get:
@@ -24543,7 +24545,7 @@ paths:
           </tr>
           <tr>
             <td><code>time_period</code></td>
-            <td><code>time_periods:read</code></td>
+            <td>Not available with standard granular scopes</td>
           </tr>
         </table>
 
@@ -59682,11 +59684,11 @@ paths:
           </tr>
           <tr>
             <td><code>memberships</code></td>
-            <td><code>projects:read</code>, <code>project_sections:read</code></td>
+            <td><code>projects:read</code></td>
           </tr>
           <tr>
             <td><code>effective_memberships</code></td>
-            <td><code>projects:read</code>, <code>project_sections:read</code></td>
+            <td><code>projects:read</code></td>
           </tr>
           <tr>
             <td><code>custom_type</code></td>
@@ -66919,11 +66921,11 @@ paths:
           </tr>
           <tr>
             <td><code>memberships</code></td>
-            <td><code>projects:read</code>, <code>project_sections:read</code></td>
+            <td><code>projects:read</code></td>
           </tr>
           <tr>
             <td><code>effective_memberships</code></td>
-            <td><code>projects:read</code>, <code>project_sections:read</code></td>
+            <td><code>projects:read</code></td>
           </tr>
           <tr>
             <td><code>custom_type</code></td>
