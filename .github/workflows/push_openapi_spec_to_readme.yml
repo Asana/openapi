@@ -41,8 +41,23 @@ jobs:
         with:
           secret-ids: README_API,readme_api_key
           parse-json-secrets: true
-      - uses: ./.github/actions/publish-spec
+      - name: Set up Python 🐍
+        uses: actions/setup-python@v5
         with:
-          spec: ${{ matrix.spec }}
-          slug: ${{ matrix.slug }}
-          key: ${{ env.README_API_KEY }}
+          python-version: '3.x'
+      - name: Install Python dependencies 📦
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyyaml
+      - name: Convert YAML to JSON 🔄
+        id: convert
+        env:
+          SPEC_FILE: ${{ matrix.spec }}
+        run: |
+          python convert_yaml_to_json.py "$SPEC_FILE"
+          echo "spec=${SPEC_FILE%.*}.json" >> "$GITHUB_OUTPUT"
+      - name: Run `openapi` command 🚀
+        uses: readmeio/rdme@v10
+        with:
+          # id is the id of the API definition
+          rdme: openapi upload ${{ steps.convert.outputs.spec }} --key=${{ env.README_API_KEY }} --slug=${{ matrix.slug }}
