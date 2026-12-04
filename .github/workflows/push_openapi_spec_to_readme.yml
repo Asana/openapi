@@ -19,7 +19,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - id: targets
-        run: echo "matrix=$(python readme_targets.py)" >> "$GITHUB_OUTPUT"
+        run: |
+          matrix=$(python readme_targets.py)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
   publish:
     needs: prepare
     runs-on: ubuntu-latest

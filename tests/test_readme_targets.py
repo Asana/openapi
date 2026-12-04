@@ -1,9 +1,13 @@
 import json
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 from convert_yaml_to_json import convert_yaml_to_json
+import readme_targets
 from readme_targets import targets
 
 
@@ -99,3 +103,14 @@ class TestReadmeTargets(unittest.TestCase):
         )
         with self.assertRaises(FileNotFoundError):
             convert_yaml_to_json([self.root / "missing.yaml"])
+
+    def test_failed_gate_exits_without_emitting_a_matrix(self):
+        manifest = self.manifest()
+        script = self.root / "readme_targets.py"
+        shutil.copy2(readme_targets.__file__, script)
+        result = subprocess.run(
+            [sys.executable, str(script), str(manifest)], capture_output=True, text=True
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("one-time Command", result.stderr)
