@@ -31,30 +31,24 @@ The script may take a few moments to fully run. When complete, create a pull req
 
 # Documentation publication
 
-`defs/` contains the existing consumer artifacts. Codez keeps the Asana REST,
-SDK, and Postman inputs Asana-only. App Components retain their separate file.
+Codez generates public product documentation under `docs/` and Asana-only consumer
+artifacts under `defs/`. Add products to the Codez registry; `docs/manifest.json`
+lists their generated files. Manual builds require the updated Codez tooling.
 
-`docs/` contains generated per-product ReadMe inputs, such as `asana.yaml` and
-`command.yaml`, plus `manifest.json`. These documentation inputs are public and
-are separate from the files consumed by SDK and Postman generation.
+The live workflow selects those files and runs the existing `readmeio/rdme@v10`
+action once per product. YAML-to-JSON conversion, the ReadMe API key, and the
+`stable` destination are preserved. Before Codez exports the first manifest,
+only the legacy Asana file is published. Malformed or missing product inputs fail.
+Codez previews use the same small composite action from this repository's latest
+`master`, with their preview version passed explicitly.
 
-This repository maintains and tests `readme_publisher/` and runs live API
-reference publication. Codez generates and exports the specifications only.
-Codez PR previews check out this repository's latest `master` and run the same
-publisher against the PR's generated files. The publisher preserves existing
-page URLs and manual content before updating the Asana reference. Interrupted
-migrations stop for reconciliation.
+Existing Command pages must be moved in a [separate one-time rollout](https://github.com/Asana/openapi/pull/91).
+Split publishing is blocked until `.github/readme-command-migration.json` contains
+the verified production report. Preview reports do not unlock it. Complete and
+verify the rollout before enabling split uploads; recreate older preview branches
+from the migrated base. Routine publication performs no page migration.
+Future moves of existing endpoints likewise require a separate migration before activation.
 
-Before Codez exports the first manifest, the workflow continues publishing
-`defs/asana_oas.yaml`. Once `docs/manifest.json` exists, only the manifest path
-runs. A malformed manifest fails rather than falling back to the legacy input.
-
-For this transition, merge the Asana/openapi companion first, then Codez's
-generation/export change, then the Command `x-product` metadata change. The
-Codez export refuses a checkout without the companion publisher installed.
-
-To add products, update the product registry and tag metadata in Codez. The
-manifest drives this workflow without product-specific workflow edits. Consumer
-allowlists remain an independent decision. The `docs/` files are generated outputs;
-update their Codez source.
-Publisher changes and tests belong in this repository.
+Merge this companion before the Codez tooling PR. Coordinate the Command metadata
+change and migration window with the rollout owner. Remove the temporary migration
+gate after rollout acceptance. Publisher-specific SDK/CLI enablement remains separate.
