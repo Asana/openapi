@@ -6,8 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from convert_yaml_to_json import convert_yaml_to_json
 import readme_targets
+from convert_yaml_to_json import convert_yaml_to_json
 from readme_targets import targets
 
 
@@ -109,7 +109,10 @@ class TestReadmeTargets(unittest.TestCase):
         script = self.root / "readme_targets.py"
         shutil.copy2(readme_targets.__file__, script)
         result = subprocess.run(
-            [sys.executable, str(script), str(manifest)], capture_output=True, text=True
+            [sys.executable, str(script), str(manifest)],
+            check=False,
+            capture_output=True,
+            text=True,
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "")
