@@ -24,8 +24,9 @@ A failed upload, changed content, or ambiguous partial migration produces no rep
 Retain the snapshot and reconcile the remote state before retrying; the tool does
 not promise automatic rollback. Do not overwrite snapshots or commit their contents.
 
-After preview verification and approval of the release window, repeat with the
-explicit production version `1.1`, a new snapshot, and
+After preview verification and approval of the release window, confirm ReadMe
+`stable` still points to `1.1`; stop and revise the rollout if it does not. Repeat
+with the explicit production version `1.1`, a new snapshot, and
 `--report .github/readme-command-migration.json`. Review and commit only that
 verified report to unlock normal split publication. Preview reports cannot unlock
 production. The report contains slugs and content hashes, not manual page bodies.
