@@ -39,8 +39,10 @@ The live workflow selects those files and runs the existing `readmeio/rdme@v10`
 action once per product. YAML-to-JSON conversion, the ReadMe API key, and the
 `stable` destination are preserved. Before Codez exports the first manifest,
 only the legacy Asana file is published. Malformed or missing product inputs fail.
-Codez previews use the same small composite action from this repository's latest
-`master`, with their preview version passed explicitly.
+Codez's action policy blocks the third-party ReadMe action. Its previews instead
+use `preview_upload.py` from this repository's latest `master`, calling the same
+rdme v10 CLI with the shared conversion and input checks. The helper rejects
+production destinations and contains no migration logic.
 
 Existing Command pages must be moved in a [separate one-time rollout](https://github.com/Asana/openapi/pull/91).
 Split publishing is blocked until `.github/readme-command-migration.json` contains
