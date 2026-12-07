@@ -53,3 +53,7 @@ python add_code_samples_to_oas.py
 if [[ -f docs/asana.yaml ]]; then
 	cp defs/asana_oas.yaml docs/asana.yaml
 fi
+
+if [[ -f docs/combined.yaml ]]; then
+	python add_code_samples_to_oas.py docs/combined.yaml
+fi

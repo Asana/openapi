@@ -21,6 +21,7 @@ class TestReadmeTargets(unittest.TestCase):
     def manifest(self, products=("asana", "command")):
         for product in products:
             (self.root / "docs" / f"{product}.yaml").write_text("openapi: 3.0.0\n")
+        (self.root / "docs/combined.yaml").write_text("openapi: 3.0.0\n")
         path = self.root / "docs/manifest.json"
         path.write_text(
             json.dumps(
@@ -49,14 +50,16 @@ class TestReadmeTargets(unittest.TestCase):
             targets(self.root), [{"spec": "defs/asana_oas.yaml", "slug": "asana"}]
         )
 
-    def test_command_is_blocked_until_production_report_is_present(self):
+    def test_combined_asana_publishes_until_the_production_report_is_verified(self):
         path = self.manifest()
-        with self.assertRaisesRegex(ValueError, "one-time Command"):
-            targets(self.root, path)
+        self.assertEqual(
+            targets(self.root, path), [{"spec": "docs/combined.yaml", "slug": "asana"}]
+        )
         self.report("test-preview")
-        with self.assertRaisesRegex(ValueError, "one-time Command"):
+        with self.assertRaisesRegex(ValueError, "Invalid Command migration report"):
             targets(self.root, path)
         self.report("1.1")
+        (self.root / "docs/combined.yaml").unlink()
         self.assertEqual(
             targets(self.root, path),
             [
@@ -64,6 +67,35 @@ class TestReadmeTargets(unittest.TestCase):
                 {"spec": "docs/command.yaml", "slug": "command"},
             ],
         )
+
+    def test_unrelated_products_keep_publishing_before_command_migration(self):
+        path = self.manifest(("asana", "command", "example"))
+        self.assertEqual(
+            targets(self.root, path),
+            [
+                {"spec": "docs/combined.yaml", "slug": "asana"},
+                {"spec": "docs/example.yaml", "slug": "example"},
+            ],
+        )
+
+    def test_missing_or_linked_combined_input_fails_before_migration(self):
+        path = self.manifest()
+        combined = self.root / "docs/combined.yaml"
+        combined.unlink()
+        with self.assertRaisesRegex(ValueError, "combined documentation"):
+            targets(self.root, path)
+        combined.symlink_to(path)
+        with self.assertRaisesRegex(ValueError, "combined documentation"):
+            targets(self.root, path)
+
+    def test_malformed_report_does_not_fall_back_to_combined_publishing(self):
+        path = self.manifest()
+        self.report("1.1")
+        report = self.root / ".github/readme-command-migration.json"
+        for content in ("{", '{"status": "pending"}'):
+            report.write_text(content)
+            with self.assertRaises(ValueError):
+                targets(self.root, path)
 
     def test_new_products_do_not_need_command_migration(self):
         path = self.manifest(("asana", "example"))
@@ -106,6 +138,7 @@ class TestReadmeTargets(unittest.TestCase):
 
     def test_failed_gate_exits_without_emitting_a_matrix(self):
         manifest = self.manifest()
+        self.report("test-preview")
         script = self.root / "readme_targets.py"
         shutil.copy2(readme_targets.__file__, script)
         result = subprocess.run(
@@ -116,4 +149,4 @@ class TestReadmeTargets(unittest.TestCase):
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "")
-        self.assertIn("one-time Command", result.stderr)
+        self.assertIn("Invalid Command migration report", result.stderr)

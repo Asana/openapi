@@ -38,7 +38,21 @@ def targets(root, manifest=None):
         raise ValueError("The Asana specification is required")
     if "command" in seen:
         report = root / ".github/readme-command-migration.json"
-        proof = json.loads(report.read_text()) if report.is_file() else {}
+        if not report.exists():
+            combined = manifest.parent / "combined.yaml"
+            if not combined.is_file() or combined.is_symlink():
+                raise ValueError(
+                    "The combined documentation specification is required before migration"
+                )
+            return [
+                {"spec": "docs/combined.yaml", "slug": "asana"},
+                *(
+                    product
+                    for product in result
+                    if product["slug"] not in {"asana", "command"}
+                ),
+            ]
+        proof = json.loads(report.read_text())
         if (
             proof.get("status") != "verified"
             or proof.get("version") != "1.1"
@@ -46,7 +60,7 @@ def targets(root, manifest=None):
             or not proof.get("pages")
         ):
             raise ValueError(
-                "Complete the one-time Command rollout and commit its verified production report before split publishing"
+                "Invalid Command migration report; a verified production report is required for split publishing"
             )
     return result
 

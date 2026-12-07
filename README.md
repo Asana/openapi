@@ -44,13 +44,25 @@ use `preview_upload.py` from this repository's latest `master`, calling the same
 rdme v10 CLI with the shared conversion and input checks. The helper rejects
 production destinations and contains no migration logic.
 
-Existing Command pages must be moved in a [separate one-time rollout](https://github.com/Asana/openapi/pull/91).
-Split publishing is blocked until `.github/readme-command-migration.json` contains
-the verified production report. Preview reports do not unlock it. Complete and
-verify the rollout before enabling split uploads; recreate older preview branches
-from the migrated base. Routine publication performs no page migration.
+Existing Command pages belong to `asana.json`. Their URLs and manual content are
+preserved in a [separate one-time rollout](https://github.com/Asana/openapi/pull/91).
+Before `.github/readme-command-migration.json` contains a verified production
+report, a manifest containing Command publishes the fresh `docs/combined.yaml`
+under the existing `asana` slug and holds the separate Command upload. Asana
+updates continue; unrelated products retain their own uploads. The combined file
+contains only Asana and Command documentation and receives SDK code samples in
+manual builds. Consumer artifacts under `defs/` remain Asana-only.
+
+After verification, the same workflow selects `docs/asana.yaml` and
+`docs/command.yaml` for their separate definitions. Missing combined inputs,
+malformed reports, and preview-only reports fail validation. Routine publication
+performs no page migration. Recreate or migrate older actor previews after the
+rollout. Deleting the verified report or rerunning pre-migration publication
+commits after the move could restore the combined definition.
 Future moves of existing endpoints likewise require a separate migration before activation.
 
 Merge this companion before the Codez tooling PR. Coordinate the Command metadata
-change and migration window with the rollout owner. Remove the temporary migration
-gate after rollout acceptance. Publisher-specific SDK/CLI enablement remains separate.
+change with the rollout owner; the metadata can land before migration because
+combined publishing continues. Pause live publication only for the page move,
+then commit the verified production report to select split publishing. Retire the
+combined-input transition after rollout acceptance. Publisher-specific SDK/CLI enablement remains separate.

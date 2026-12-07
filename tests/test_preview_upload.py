@@ -59,6 +59,44 @@ class TestPreviewUpload(unittest.TestCase):
                     {"info": {"title": "café"}},
                 )
 
+    def test_pending_migration_uploads_fresh_combined_content_under_the_asana_slug(
+        self,
+    ):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            manifest = root / "manifest.json"
+            manifest.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "products": [
+                            {"slug": product, "file": f"{product}.yaml"}
+                            for product in ("asana", "command")
+                        ],
+                    }
+                )
+            )
+            for product in ("asana", "command"):
+                (root / f"{product}.yaml").write_text("openapi: 3.0.0")
+            with (
+                mock.patch("preview_upload.__file__", str(root / "preview_upload.py")),
+                mock.patch.dict(os.environ, {"README_API_KEY": "test-key"}),
+                mock.patch(
+                    "subprocess.run", return_value=subprocess.CompletedProcess([], 0)
+                ) as upload,
+            ):
+                for title in ("First build", "Updated build"):
+                    (root / "combined.yaml").write_text(f"info: {{title: {title}}}\n")
+                    upload_preview("test-preview", manifest)
+                    self.assertEqual(
+                        json.loads((root / "combined.json").read_text()),
+                        {"info": {"title": title}},
+                    )
+                    args = upload.call_args.args[0]
+                    self.assertEqual(args[args.index("--slug") + 1], "asana")
+                    self.assertIn(str(root / "combined.json"), args)
+                self.assertEqual(upload.call_count, 2)
+
     def test_upload_failure_is_fatal_without_exposing_the_key(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
