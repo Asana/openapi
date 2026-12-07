@@ -1,49 +1,62 @@
 # One-time Command reference migration
 
-This tool is for the initial move of existing Command pages from `asana.json` to
-`command.json`. Routine publishing does not run it. API owns execution and verification;
-coordinate the release window with Command before publishing its documentation.
+Existing Command endpoint pages belong to `asana.json`. This tool moves those
+same pages to `command.json`, preserving their URLs, manual content, and hierarchy.
+Routine publishing does not run it. API owns execution and verification.
 
-Keep automatic split publishing blocked until a production report is committed.
-Run the same migration in an isolated ReadMe preview first. Use generated public
-Asana and Command specs from the same candidate revision. The Asana input must
-exclude the Command operations. Install `requests` and `PyYAML`; Node/npx runs the
-same rdme v10 CLI used by the normal ReadMe action. Supply `README_API_KEY` through
-the existing credential flow without committing it.
+Until a verified production report is committed, normal publishing keeps uploading
+the fresh Asana/Command `docs/combined.yaml` under the existing Asana definition.
+The separate Command upload is held; Asana updates and unrelated products continue.
+Command metadata and generated specs can therefore land before this migration.
+Consumer artifacts under `defs/` remain Asana-only throughout.
+
+Rehearse in an isolated ReadMe preview first. Use generated public
+`docs/asana.yaml` and `docs/command.yaml` from the same candidate revision;
+the Asana input must exclude Command operations. Do not use `combined.yaml`
+as the migration's Asana input. Install `requests` and `PyYAML`; Node/npx runs
+the same rdme v10 CLI used by the normal ReadMe action. Supply `README_API_KEY`
+through the existing credential flow without committing it.
 
 ```sh
 python -m rollout.command_reference --version PREVIEW_VERSION --asana-spec docs/asana.yaml --command-spec docs/command.yaml
 python -m rollout.command_reference --version PREVIEW_VERSION --asana-spec docs/asana.yaml --command-spec docs/command.yaml --apply --snapshot scratch/preview-before.json --report scratch/preview-verified.json
 ```
 
-The default command only inspects the current pages. `--apply` saves the original
-Asana schema and pages before uploading Command, moves the existing pages, uploads
-the reduced Asana definition last, and verifies the original URLs, manual content,
-and hierarchy again. It only deletes newly generated, unedited, empty duplicates.
-A failed upload, changed content, or ambiguous partial migration produces no report.
-Retain the snapshot and reconcile the remote state before retrying; the tool does
-not promise automatic rollback. Do not overwrite snapshots or commit their contents.
+The default command only inspects current pages. `--apply` saves the original
+Asana schema and pages before uploading Command, moves the original pages,
+uploads the reduced Asana definition last, and verifies the original URLs,
+manual content, and hierarchy again. It only deletes newly generated, unedited,
+empty duplicates. A failed upload, changed content, or ambiguous partial migration
+produces no report. Retain the snapshot and reconcile remote state before retrying;
+there is no automatic rollback. Do not overwrite or commit snapshots.
 
 Before the production move, merge the Codez tooling and Command metadata and
-wait for the matching product specs to reach Asana/openapi. Confirm split uploads
-are blocked by the missing report. Pause Codez's live export/docs workflow and
-Asana/openapi's live ReadMe workflow, and wait for in-flight runs to finish.
+wait for the matching combined and split specs to reach Asana/openapi. Confirm
+normal publication still updates `asana.json` from the combined input without a
+separate Command upload. After preview verification, schedule a short migration
+window: pause Codez's live export/docs workflow and Asana/openapi's live ReadMe
+workflow, then wait for in-flight runs to finish. This prevents a concurrent
+combined upload from restoring the old page bindings during the move.
 
-After preview verification and approval of the release window, confirm ReadMe
-`stable` still points to `1.1`; stop and revise the rollout if it does not. Repeat
-with the explicit production version `1.1`, a new snapshot, and
-`--report .github/readme-command-migration.json`. Review and commit only that
-verified report to unlock normal split publication. Preview reports cannot unlock
-production. The report contains slugs and content hashes, not manual page bodies.
-Keep Codez exports paused and confirm the checked-in product specs still match the
-migration inputs. Re-enable the public ReadMe workflow before merging the report;
-the gate remains closed until that merge triggers publication from the new commit.
-Rerunning an older failed run would use its old commit without the report.
-Recreate or explicitly migrate older actor previews; preserve the saved
-migration-evidence previews.
+Confirm ReadMe `stable` still points to `1.1`; stop and revise the rollout if it
+does not. Repeat the migration with explicit production version `1.1`, a new
+snapshot, and `--report .github/readme-command-migration.json`. Review the verified
+report and confirm the checked-in split specs still match the migration inputs.
+The report contains slugs and content hashes, not manual page bodies.
 
-Verify production URLs and manual content once more after normal publication,
-then resume Codez exports. Keep the snapshot for recovery. Retire this tooling and
-its temporary publishing gate after the rollout is accepted. Future moves of
+Keep Codez exports paused. Re-enable the public ReadMe workflow immediately before
+merging the report as the next publication commit. That fresh push selects
+`docs/asana.yaml` and `docs/command.yaml` instead of the combined input. Preview
+reports cannot enable production split publishing; malformed reports fail
+validation. Verify production URLs and manual content again after normal split
+publication, then resume Codez exports. Keep the snapshot for recovery.
+
+Do not delete the verified report or rerun pre-migration publication commits:
+either could publish the combined definition again and restore old page bindings.
+Recreate or explicitly migrate older actor previews after the production move;
+preserve the isolated migration-evidence preview. Routine combined uploads must
+not overwrite that migrated preview while production is still pending.
+
+Retire the combined-input transition after rollout acceptance. Future moves of
 already published endpoints need a new explicit migration; new endpoints use
 normal publishing.
