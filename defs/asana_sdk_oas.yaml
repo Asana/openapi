@@ -53678,6 +53678,70 @@ components:
                 example: false
             x-docs-overrides: &id064
               properties.resource_type.example: command_teamspace
+        dependencies:
+          description: >-
+            [Opt In](/docs/inputoutput-options). The releases this release
+            waits on. Only releases the user has access to are included.
+          type: array
+          readOnly: true
+          items:
+            description: >-
+              A generic Asana Resource, containing a globally unique identifier.A
+              generic Asana Resource, containing a globally unique identifier.
+
+              A *release* groups Command tickets that ship together.
+            type: object
+            properties:
+              gid:
+                description: >-
+                  Globally unique identifier of the resource, as a string.
+                type: string
+                readOnly: true
+                example: '12345'
+                x-insert-after: false
+              resource_type:
+                description: The base type of this resource.
+                type: string
+                readOnly: true
+                example: task
+                x-insert-after: gid
+              name:
+                description: The name of the release.
+                type: string
+                example: Command API v1
+            x-docs-overrides: *id063
+        dependents:
+          description: >-
+            [Opt In](/docs/inputoutput-options). The releases waiting on this
+            release. Only releases the user has access to are included.
+          type: array
+          readOnly: true
+          items:
+            description: >-
+              A generic Asana Resource, containing a globally unique identifier.A
+              generic Asana Resource, containing a globally unique identifier.
+
+              A *release* groups Command tickets that ship together.
+            type: object
+            properties:
+              gid:
+                description: >-
+                  Globally unique identifier of the resource, as a string.
+                type: string
+                readOnly: true
+                example: '12345'
+                x-insert-after: false
+              resource_type:
+                description: The base type of this resource.
+                type: string
+                readOnly: true
+                example: task
+                x-insert-after: gid
+              name:
+                description: The name of the release.
+                type: string
+                example: Command API v1
+            x-docs-overrides: *id063
         created_at:
           description: The time at which the release was created.
           type: string
@@ -58336,6 +58400,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -58363,6 +58431,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -58422,6 +58494,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -58446,6 +58522,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -58515,6 +58595,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -58539,6 +58623,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -58595,6 +58683,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -58619,6 +58711,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -58887,6 +58983,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -58911,6 +59011,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -58980,6 +59084,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -59004,6 +59112,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -59073,6 +59185,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -59097,6 +59213,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -59166,6 +59286,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -59190,6 +59314,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast

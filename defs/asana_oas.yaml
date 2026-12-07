@@ -12326,6 +12326,22 @@ components:
               readOnly: true
               items:
                 $ref: '#/components/schemas/CommandTeamspaceCompact'
+            dependencies:
+              description: >-
+                [Opt In](/docs/inputoutput-options). The releases this release
+                waits on. Only releases the user has access to are included.
+              type: array
+              readOnly: true
+              items:
+                $ref: '#/components/schemas/CommandReleaseCompact'
+            dependents:
+              description: >-
+                [Opt In](/docs/inputoutput-options). The releases waiting on this
+                release. Only releases the user has access to are included.
+              type: array
+              readOnly: true
+              items:
+                $ref: '#/components/schemas/CommandReleaseCompact'
             created_at:
               description: The time at which the release was created.
               type: string
@@ -17134,6 +17150,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -17161,6 +17181,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -17232,6 +17256,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -17256,6 +17284,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -17334,6 +17366,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -17358,6 +17394,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -17422,6 +17462,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -17446,6 +17490,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -17744,6 +17792,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -17768,6 +17820,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -17846,6 +17902,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -17870,6 +17930,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -17948,6 +18012,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -17972,6 +18040,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast
@@ -18050,6 +18122,10 @@ paths:
           example:
             - completed_at
             - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
             - description
             - due_on
             - forecast
@@ -18074,6 +18150,10 @@ paths:
               enum:
                 - completed_at
                 - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
                 - description
                 - due_on
                 - forecast

@@ -15414,7 +15414,7 @@
                 },
                 {
                   "key": "opt_fields",
-                  "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
                   "type": "array",
                   "disabled": true,
                   "description": {
@@ -15507,7 +15507,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -15616,7 +15616,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -15725,7 +15725,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -15834,7 +15834,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -15943,7 +15943,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16052,7 +16052,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,offset,owner,owner.name,path,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,uri,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16113,7 +16113,7 @@
                 },
                 {
                   "key": "opt_fields",
-                  "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                   "type": "array",
                   "disabled": true,
                   "description": {
@@ -16133,7 +16133,7 @@
               }
             },
             "description": {
-              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nCreates a Command release the way the web app does and links it to the teamspaces sent. New releases are visible to their members only. Returns the full record of the new release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.workspace` | string (required) |  | The gid of the workspace to create the release in. |\n| `data.name` | string (required) |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. Send `description` or `html_description`, not both. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). Send `description` or `html_description`, not both. |\n| `data.owner` | string |  | The release owner. This can either be the string \"me\", an email, or the gid of a user. Defaults to the user who creates the release. `null` creates the release without an owner. |\n| `data.start_on` | string(date) |  | The day work on the release starts. Needs a `due_on` and can't be after it. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.teamspaces` | array[string] |  | The gids of the teamspaces to link the release to. The user needs admin access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nCreates a Command release the way the web app does and links it to the teamspaces sent. New releases are visible to their members only. Returns the full record of the new release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.workspace` | string (required) |  | The gid of the workspace to create the release in. |\n| `data.name` | string (required) |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. Send `description` or `html_description`, not both. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). Send `description` or `html_description`, not both. |\n| `data.owner` | string |  | The release owner. This can either be the string \"me\", an email, or the gid of a user. Defaults to the user who creates the release. `null` creates the release without an owner. |\n| `data.start_on` | string(date) |  | The day work on the release starts. Needs a `due_on` and can't be after it. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.teamspaces` | array[string] |  | The gids of the teamspaces to link the release to. The user needs admin access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
               "type": "text/markdown"
             }
           },
@@ -16164,7 +16164,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16194,7 +16194,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
               "_postman_previewlanguage": "json"
             },
             {
@@ -16223,7 +16223,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16282,7 +16282,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16341,7 +16341,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16400,7 +16400,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16459,7 +16459,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16532,7 +16532,7 @@
                 },
                 {
                   "key": "opt_fields",
-                  "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                   "type": "array",
                   "disabled": true,
                   "description": {
@@ -16544,7 +16544,7 @@
             },
             "body": null,
             "description": {
-              "content": "<b>Required scope: </b><code>command_releases:read</code>\n\nReturns the full record for a single Command release. The gid of a project that isn't a release returns 404.\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "content": "<b>Required scope: </b><code>command_releases:read</code>\n\nReturns the full record for a single Command release. The gid of a project that isn't a release returns 404.\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
               "type": "text/markdown"
             }
           },
@@ -16587,7 +16587,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16617,7 +16617,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
               "_postman_previewlanguage": "json"
             },
             {
@@ -16658,7 +16658,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16729,7 +16729,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16800,7 +16800,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16871,7 +16871,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -16942,7 +16942,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -17015,7 +17015,7 @@
                 },
                 {
                   "key": "opt_fields",
-                  "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                   "type": "array",
                   "disabled": true,
                   "description": {
@@ -17035,7 +17035,7 @@
               }
             },
             "description": {
-              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nUpdates the fields sent; fields left out keep their values. The gid of a project that isn't a release returns 404. Returns the full record of the updated release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. Send `description` or `html_description`, not both. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). Send `description` or `html_description`, not both. |\n| `data.owner` | string |  | The release owner. This can either be the string \"me\", an email, or the gid of a user. `null` clears the owner. |\n| `data.start_on` | string(date) |  | The day work on the release starts. Needs a `due_on` and can't be after it. `null` clears it. |\n| `data.due_on` | string(date) |  | The day the release is due. `null` clears it. |\n| `data.is_completed` | boolean |  | `true` completes the release, `false` reopens it. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nUpdates the fields sent; fields left out keep their values. The gid of a project that isn't a release returns 404. Returns the full record of the updated release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. Send `description` or `html_description`, not both. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). Send `description` or `html_description`, not both. |\n| `data.owner` | string |  | The release owner. This can either be the string \"me\", an email, or the gid of a user. `null` clears the owner. |\n| `data.start_on` | string(date) |  | The day work on the release starts. Needs a `due_on` and can't be after it. `null` clears it. |\n| `data.due_on` | string(date) |  | The day the release is due. `null` clears it. |\n| `data.is_completed` | boolean |  | `true` completes the release, `false` reopens it. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
               "type": "text/markdown"
             }
           },
@@ -17078,7 +17078,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -17108,7 +17108,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
               "_postman_previewlanguage": "json"
             },
             {
@@ -17149,7 +17149,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -17220,7 +17220,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -17291,7 +17291,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -17362,7 +17362,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -17433,7 +17433,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -18691,7 +18691,7 @@
                 },
                 {
                   "key": "opt_fields",
-                  "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                   "type": "array",
                   "disabled": true,
                   "description": {
@@ -18711,7 +18711,7 @@
               }
             },
             "description": {
-              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nAdds tickets to the release. Adding a ticket links the release to the ticket's teamspace if it isn't linked yet. Tickets already in the release are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.tickets` | array[string](required) |  | The gids of the tickets. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nAdds tickets to the release. Adding a ticket links the release to the ticket's teamspace if it isn't linked yet. Tickets already in the release are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.tickets` | array[string](required) |  | The gids of the tickets. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
               "type": "text/markdown"
             }
           },
@@ -18756,7 +18756,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -18786,7 +18786,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
               "_postman_previewlanguage": "json"
             },
             {
@@ -18829,7 +18829,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -18902,7 +18902,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -18975,7 +18975,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19048,7 +19048,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19121,7 +19121,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19196,7 +19196,7 @@
                 },
                 {
                   "key": "opt_fields",
-                  "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                   "type": "array",
                   "disabled": true,
                   "description": {
@@ -19216,7 +19216,7 @@
               }
             },
             "description": {
-              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nRemoves tickets from the release. The tickets stay in their teamspaces. A ticket without a teamspace can't be removed from its last release. Tickets that aren't in the release are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.tickets` | array[string](required) |  | The gids of the tickets. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nRemoves tickets from the release. The tickets stay in their teamspaces. A ticket without a teamspace can't be removed from its last release. Tickets that aren't in the release are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.tickets` | array[string](required) |  | The gids of the tickets. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
               "type": "text/markdown"
             }
           },
@@ -19261,7 +19261,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19291,7 +19291,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
               "_postman_previewlanguage": "json"
             },
             {
@@ -19334,7 +19334,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19407,7 +19407,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19480,7 +19480,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19553,7 +19553,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19626,7 +19626,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19701,7 +19701,7 @@
                 },
                 {
                   "key": "opt_fields",
-                  "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                   "type": "array",
                   "disabled": true,
                   "description": {
@@ -19721,7 +19721,7 @@
               }
             },
             "description": {
-              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nLinks the release to teamspaces. Linking needs admin access to the release and edit access to each teamspace. Members of a linked teamspace get access to the release. Teamspaces already linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.teamspaces` | array[string](required) |  | The gids of the teamspaces. The user needs edit access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nLinks the release to teamspaces. Linking needs admin access to the release and edit access to each teamspace. Members of a linked teamspace get access to the release. Teamspaces already linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.teamspaces` | array[string](required) |  | The gids of the teamspaces. The user needs edit access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
               "type": "text/markdown"
             }
           },
@@ -19766,7 +19766,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19796,7 +19796,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
               "_postman_previewlanguage": "json"
             },
             {
@@ -19839,7 +19839,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19912,7 +19912,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -19985,7 +19985,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -20058,7 +20058,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -20131,7 +20131,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -20206,7 +20206,7 @@
                 },
                 {
                   "key": "opt_fields",
-                  "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                   "type": "array",
                   "disabled": true,
                   "description": {
@@ -20226,7 +20226,7 @@
               }
             },
             "description": {
-              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nUnlinks the release from teamspaces. Unlinking needs edit access to the release and to each teamspace. It also removes that teamspace's tickets from the release; the tickets stay in their teamspace. Teamspaces that aren't linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.teamspaces` | array[string](required) |  | The gids of the teamspaces. The user needs edit access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nUnlinks the release from teamspaces. Unlinking needs edit access to the release and to each teamspace. It also removes that teamspace's tickets from the release; the tickets stay in their teamspace. Teamspaces that aren't linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.teamspaces` | array[string](required) |  | The gids of the teamspaces. The user needs edit access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
               "type": "text/markdown"
             }
           },
@@ -20271,7 +20271,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -20301,7 +20301,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
               "_postman_previewlanguage": "json"
             },
             {
@@ -20344,7 +20344,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -20417,7 +20417,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -20490,7 +20490,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -20563,7 +20563,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
@@ -20636,7 +20636,7 @@
                     },
                     {
                       "key": "opt_fields",
-                      "value": "completed_at,created_at,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
                       "type": "array",
                       "disabled": true,
                       "description": {
