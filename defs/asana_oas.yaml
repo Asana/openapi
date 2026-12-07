@@ -12476,6 +12476,34 @@ components:
             - '67890'
       required:
         - tickets
+    CommandReleaseDependenciesRequest:
+      type: object
+      properties:
+        dependencies:
+          description: The gids of the releases this release depends on. The user
+            needs view access to each one.
+          type: array
+          items:
+            type: string
+          example:
+            - '12345'
+            - '67890'
+      required:
+        - dependencies
+    CommandReleaseDependentsRequest:
+      type: object
+      properties:
+        dependents:
+          description: The gids of the releases that depend on this release. The user
+            needs view access to each one.
+          type: array
+          items:
+            type: string
+          example:
+            - '12345'
+            - '67890'
+      required:
+        - dependents
     CommandReleaseTeamspacesRequest:
       type: object
       properties:
@@ -18186,6 +18214,450 @@ paths:
       responses:
         200:
           description: Successfully unlinked the release from the teamspaces.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CommandReleaseResponse'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - personalAccessToken: []
+        - oauth2:
+            - command_releases:write
+  /command/releases/{release_gid}/dependencies/add:
+    parameters:
+      - $ref: '#/components/parameters/release_path_gid'
+      - $ref: '#/components/parameters/pretty'
+    post:
+      summary: Add dependencies to a release
+      description: |-
+        <b>Required scope: </b><code>command_releases:write</code>
+
+        Marks the release as blocked by other releases. Needs edit access to the release and view access to each other release. Releases it already depends on are ignored. A release can't depend on itself or on a release that depends on it. The gid of a project that isn't a release returns 404. Returns the full record of the release.
+      tags:
+        - Command Releases
+      operationId: addCommandReleaseDependencies
+      parameters:
+        - name: opt_fields
+          in: query
+          description: This endpoint returns a resource which excludes some properties
+            by default. To include those optional properties, set this query parameter
+            to a comma-separated list of the properties you wish to include. Properties
+            can include nested fields. To learn more, see the [input/output options
+            guide](/docs/inputoutput-options#selecting-nested-fields).
+          required: false
+          example:
+            - completed_at
+            - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
+            - description
+            - due_on
+            - forecast
+            - html_description
+            - is_completed
+            - modified_at
+            - name
+            - owner
+            - owner.name
+            - permalink_url
+            - start_on
+            - status
+            - teamspaces
+            - teamspaces.is_archived
+            - teamspaces.name
+            - workspace
+            - workspace.name
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - completed_at
+                - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
+                - description
+                - due_on
+                - forecast
+                - html_description
+                - is_completed
+                - modified_at
+                - name
+                - owner
+                - owner.name
+                - permalink_url
+                - start_on
+                - status
+                - teamspaces
+                - teamspaces.is_archived
+                - teamspaces.name
+                - workspace
+                - workspace.name
+          style: form
+          explode: false
+      requestBody:
+        description: The releases this release depends on.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: '#/components/schemas/CommandReleaseDependenciesRequest'
+      responses:
+        200:
+          description: Successfully added the dependencies.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CommandReleaseResponse'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        402:
+          $ref: '#/components/responses/PaymentRequired'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - personalAccessToken: []
+        - oauth2:
+            - command_releases:write
+  /command/releases/{release_gid}/dependencies/remove:
+    parameters:
+      - $ref: '#/components/parameters/release_path_gid'
+      - $ref: '#/components/parameters/pretty'
+    post:
+      summary: Remove dependencies from a release
+      description: |-
+        <b>Required scope: </b><code>command_releases:write</code>
+
+        Removes the dependencies of the release on other releases. Releases it doesn't depend on are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.
+      tags:
+        - Command Releases
+      operationId: removeCommandReleaseDependencies
+      parameters:
+        - name: opt_fields
+          in: query
+          description: This endpoint returns a resource which excludes some properties
+            by default. To include those optional properties, set this query parameter
+            to a comma-separated list of the properties you wish to include. Properties
+            can include nested fields. To learn more, see the [input/output options
+            guide](/docs/inputoutput-options#selecting-nested-fields).
+          required: false
+          example:
+            - completed_at
+            - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
+            - description
+            - due_on
+            - forecast
+            - html_description
+            - is_completed
+            - modified_at
+            - name
+            - owner
+            - owner.name
+            - permalink_url
+            - start_on
+            - status
+            - teamspaces
+            - teamspaces.is_archived
+            - teamspaces.name
+            - workspace
+            - workspace.name
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - completed_at
+                - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
+                - description
+                - due_on
+                - forecast
+                - html_description
+                - is_completed
+                - modified_at
+                - name
+                - owner
+                - owner.name
+                - permalink_url
+                - start_on
+                - status
+                - teamspaces
+                - teamspaces.is_archived
+                - teamspaces.name
+                - workspace
+                - workspace.name
+          style: form
+          explode: false
+      requestBody:
+        description: The dependencies to remove.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: '#/components/schemas/CommandReleaseDependenciesRequest'
+      responses:
+        200:
+          description: Successfully removed the dependencies.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CommandReleaseResponse'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - personalAccessToken: []
+        - oauth2:
+            - command_releases:write
+  /command/releases/{release_gid}/dependents/add:
+    parameters:
+      - $ref: '#/components/parameters/release_path_gid'
+      - $ref: '#/components/parameters/pretty'
+    post:
+      summary: Add dependents to a release
+      description: |-
+        <b>Required scope: </b><code>command_releases:write</code>
+
+        Marks other releases as blocked by the release. Needs edit access to the release and view access to each other release. Releases that already depend on it are ignored. A release can't depend on itself or on a release that depends on it. The gid of a project that isn't a release returns 404. Returns the full record of the release.
+      tags:
+        - Command Releases
+      operationId: addCommandReleaseDependents
+      parameters:
+        - name: opt_fields
+          in: query
+          description: This endpoint returns a resource which excludes some properties
+            by default. To include those optional properties, set this query parameter
+            to a comma-separated list of the properties you wish to include. Properties
+            can include nested fields. To learn more, see the [input/output options
+            guide](/docs/inputoutput-options#selecting-nested-fields).
+          required: false
+          example:
+            - completed_at
+            - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
+            - description
+            - due_on
+            - forecast
+            - html_description
+            - is_completed
+            - modified_at
+            - name
+            - owner
+            - owner.name
+            - permalink_url
+            - start_on
+            - status
+            - teamspaces
+            - teamspaces.is_archived
+            - teamspaces.name
+            - workspace
+            - workspace.name
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - completed_at
+                - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
+                - description
+                - due_on
+                - forecast
+                - html_description
+                - is_completed
+                - modified_at
+                - name
+                - owner
+                - owner.name
+                - permalink_url
+                - start_on
+                - status
+                - teamspaces
+                - teamspaces.is_archived
+                - teamspaces.name
+                - workspace
+                - workspace.name
+          style: form
+          explode: false
+      requestBody:
+        description: The releases that depend on this release.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: '#/components/schemas/CommandReleaseDependentsRequest'
+      responses:
+        200:
+          description: Successfully added the dependents.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CommandReleaseResponse'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        402:
+          $ref: '#/components/responses/PaymentRequired'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - personalAccessToken: []
+        - oauth2:
+            - command_releases:write
+  /command/releases/{release_gid}/dependents/remove:
+    parameters:
+      - $ref: '#/components/parameters/release_path_gid'
+      - $ref: '#/components/parameters/pretty'
+    post:
+      summary: Remove dependents from a release
+      description: |-
+        <b>Required scope: </b><code>command_releases:write</code>
+
+        Removes the dependencies of other releases on the release. Releases that don't depend on it are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.
+      tags:
+        - Command Releases
+      operationId: removeCommandReleaseDependents
+      parameters:
+        - name: opt_fields
+          in: query
+          description: This endpoint returns a resource which excludes some properties
+            by default. To include those optional properties, set this query parameter
+            to a comma-separated list of the properties you wish to include. Properties
+            can include nested fields. To learn more, see the [input/output options
+            guide](/docs/inputoutput-options#selecting-nested-fields).
+          required: false
+          example:
+            - completed_at
+            - created_at
+            - dependencies
+            - dependencies.name
+            - dependents
+            - dependents.name
+            - description
+            - due_on
+            - forecast
+            - html_description
+            - is_completed
+            - modified_at
+            - name
+            - owner
+            - owner.name
+            - permalink_url
+            - start_on
+            - status
+            - teamspaces
+            - teamspaces.is_archived
+            - teamspaces.name
+            - workspace
+            - workspace.name
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - completed_at
+                - created_at
+                - dependencies
+                - dependencies.name
+                - dependents
+                - dependents.name
+                - description
+                - due_on
+                - forecast
+                - html_description
+                - is_completed
+                - modified_at
+                - name
+                - owner
+                - owner.name
+                - permalink_url
+                - start_on
+                - status
+                - teamspaces
+                - teamspaces.is_archived
+                - teamspaces.name
+                - workspace
+                - workspace.name
+          style: form
+          explode: false
+      requestBody:
+        description: The dependents to remove.
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                data:
+                  $ref: '#/components/schemas/CommandReleaseDependentsRequest'
+      responses:
+        200:
+          description: Successfully removed the dependents.
           content:
             application/json:
               schema:

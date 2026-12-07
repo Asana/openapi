@@ -20670,6 +20670,2172 @@
               "_postman_previewlanguage": "json"
             }
           ]
+        },
+        {
+          "name": "Add dependencies to a release",
+          "request": {
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "command",
+                "releases",
+                ":release_gid",
+                "dependencies",
+                "add"
+              ],
+              "variable": [
+                {
+                  "key": "release_gid",
+                  "value": "987654",
+                  "type": "string",
+                  "disabled": false,
+                  "description": {
+                    "content": "Globally unique identifier for the Command release.",
+                    "type": "text/markdown"
+                  }
+                }
+              ],
+              "query": [
+                {
+                  "key": "opt_pretty",
+                  "value": "True",
+                  "type": "boolean",
+                  "disabled": true,
+                  "description": {
+                    "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "opt_fields",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "type": "array",
+                  "disabled": true,
+                  "description": {
+                    "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                    "type": "text/markdown"
+                  }
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"dependencies\": [\n      \"<string>\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": {
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nMarks the release as blocked by other releases. Needs edit access to the release and view access to each other release. Releases it already depends on are ignored. A release can't depend on itself or on a release that depends on it. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.dependencies` | array[string](required) |  | The gids of the releases this release depends on. The user needs view access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "type": "text/markdown"
+            }
+          },
+          "response": [
+            {
+              "name": "[200] Successfully added the dependencies.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[400] This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 400,
+              "status": "Bad Request",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[401] A valid authentication token was not provided with the request, so the API could not associate a user with the request.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[402] The request was valid, but the queried object or object mutation specified in the request is above your current premium level.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 402,
+              "status": "Payment Required",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[403] The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[404] Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 404,
+              "status": "Not Found",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[500] There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 500,
+              "status": "Internal Server Error",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Remove dependencies from a release",
+          "request": {
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "command",
+                "releases",
+                ":release_gid",
+                "dependencies",
+                "remove"
+              ],
+              "variable": [
+                {
+                  "key": "release_gid",
+                  "value": "987654",
+                  "type": "string",
+                  "disabled": false,
+                  "description": {
+                    "content": "Globally unique identifier for the Command release.",
+                    "type": "text/markdown"
+                  }
+                }
+              ],
+              "query": [
+                {
+                  "key": "opt_pretty",
+                  "value": "True",
+                  "type": "boolean",
+                  "disabled": true,
+                  "description": {
+                    "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "opt_fields",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "type": "array",
+                  "disabled": true,
+                  "description": {
+                    "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                    "type": "text/markdown"
+                  }
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"dependencies\": [\n      \"<string>\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": {
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nRemoves the dependencies of the release on other releases. Releases it doesn't depend on are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.dependencies` | array[string](required) |  | The gids of the releases this release depends on. The user needs view access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "type": "text/markdown"
+            }
+          },
+          "response": [
+            {
+              "name": "[200] Successfully removed the dependencies.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[400] This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 400,
+              "status": "Bad Request",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[401] A valid authentication token was not provided with the request, so the API could not associate a user with the request.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[403] The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[404] Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 404,
+              "status": "Not Found",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[500] There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependencies",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 500,
+              "status": "Internal Server Error",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Add dependents to a release",
+          "request": {
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "command",
+                "releases",
+                ":release_gid",
+                "dependents",
+                "add"
+              ],
+              "variable": [
+                {
+                  "key": "release_gid",
+                  "value": "987654",
+                  "type": "string",
+                  "disabled": false,
+                  "description": {
+                    "content": "Globally unique identifier for the Command release.",
+                    "type": "text/markdown"
+                  }
+                }
+              ],
+              "query": [
+                {
+                  "key": "opt_pretty",
+                  "value": "True",
+                  "type": "boolean",
+                  "disabled": true,
+                  "description": {
+                    "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "opt_fields",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "type": "array",
+                  "disabled": true,
+                  "description": {
+                    "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                    "type": "text/markdown"
+                  }
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"dependents\": [\n      \"<string>\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": {
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nMarks other releases as blocked by the release. Needs edit access to the release and view access to each other release. Releases that already depend on it are ignored. A release can't depend on itself or on a release that depends on it. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.dependents` | array[string](required) |  | The gids of the releases that depend on this release. The user needs view access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "type": "text/markdown"
+            }
+          },
+          "response": [
+            {
+              "name": "[200] Successfully added the dependents.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[400] This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 400,
+              "status": "Bad Request",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[401] A valid authentication token was not provided with the request, so the API could not associate a user with the request.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[402] The request was valid, but the queried object or object mutation specified in the request is above your current premium level.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 402,
+              "status": "Payment Required",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[403] The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[404] Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 404,
+              "status": "Not Found",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[500] There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "add"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 500,
+              "status": "Internal Server Error",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Remove dependents from a release",
+          "request": {
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "command",
+                "releases",
+                ":release_gid",
+                "dependents",
+                "remove"
+              ],
+              "variable": [
+                {
+                  "key": "release_gid",
+                  "value": "987654",
+                  "type": "string",
+                  "disabled": false,
+                  "description": {
+                    "content": "Globally unique identifier for the Command release.",
+                    "type": "text/markdown"
+                  }
+                }
+              ],
+              "query": [
+                {
+                  "key": "opt_pretty",
+                  "value": "True",
+                  "type": "boolean",
+                  "disabled": true,
+                  "description": {
+                    "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "opt_fields",
+                  "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                  "type": "array",
+                  "disabled": true,
+                  "description": {
+                    "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                    "type": "text/markdown"
+                  }
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"dependents\": [\n      \"<string>\"\n    ]\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": {
+              "content": "<b>Required scope: </b><code>command_releases:write</code>\n\nRemoves the dependencies of other releases on the release. Releases that don't depend on it are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.dependents` | array[string](required) |  | The gids of the releases that depend on this release. The user needs view access to each one. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A *release* groups Command tickets that ship together. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.name` | string |  | The name of the release. |\n| `data.description` | string |  | The release's description as plain text. |\n| `data.html_description` | string |  | The release's description with formatting as HTML. See [rich text](https://developers.asana.com/docs/rich-text). |\n| `data.workspace` | object |  | The workspace the release belongs to. |\n| `data.workspace.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.workspace.resource_type` | string |  | The base type of this resource. |\n| `data.workspace.name` | string |  | The name of the workspace. |\n| `data.owner` | object |  | The release owner. |\n| `data.owner.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.owner.resource_type` | string |  | The base type of this resource. |\n| `data.owner.name` | string |  | *Read-only except when same user as requester*. The user's name. |\n| `data.start_on` | string(date) |  | The day work on the release starts. |\n| `data.due_on` | string(date) |  | The day the release is due. |\n| `data.is_completed` | boolean |  | Whether the release is complete. |\n| `data.completed_at` | string(date-time) |  | The time at which the release was completed, or `null` if it isn't completed. |\n| `data.status` | string | `on_track`, `at_risk`, `off_track`, `on_hold`, `not_started`, `complete`, `dropped` | The release's status, or `null` if it has none. Where release status is set by users, this is the status of the latest status update. Otherwise Command derives it from the forecast. |\n| `data.forecast` | string(date) |  | The day Command forecasts work on the release to complete, or `null` if the release is complete or Command can't forecast it yet. |\n| `data.teamspaces` | array[object] |  | The teamspaces the release is linked to. |\n| `data.teamspaces[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.teamspaces[].resource_type` | string |  | The base type of this resource. |\n| `data.teamspaces[].name` | string |  | The name of the teamspace. |\n| `data.teamspaces[].is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.dependencies` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases this release waits on. Only releases the user has access to are included. |\n| `data.dependencies[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependencies[].resource_type` | string |  | The base type of this resource. |\n| `data.dependencies[].name` | string |  | The name of the release. |\n| `data.dependents` | array[object] |  | [Opt In](https://developers.asana.com/docs/inputoutput-options). The releases waiting on this release. Only releases the user has access to are included. |\n| `data.dependents[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.dependents[].resource_type` | string |  | The base type of this resource. |\n| `data.dependents[].name` | string |  | The name of the release. |\n| `data.created_at` | string(date-time) |  | The time at which the release was created. |\n| `data.modified_at` | string(date-time) |  | The time at which the release was last changed. |\n| `data.permalink_url` | string |  | A url that points directly to the release in Command. |",
+              "type": "text/markdown"
+            }
+          },
+          "response": [
+            {
+              "name": "[200] Successfully removed the dependents.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"command_release\",\n    \"name\": \"Command API v1\",\n    \"description\": \"Everything that ships with the first Command API.\",\n    \"html_description\": \"<body>Everything that ships with the first Command API.</body>\",\n    \"workspace\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"workspace\",\n      \"name\": \"My Company Workspace\"\n    },\n    \"owner\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"start_on\": \"2026-11-02\",\n    \"due_on\": \"2026-12-14\",\n    \"is_completed\": false,\n    \"completed_at\": \"2012-02-22T02:06:58.147Z\",\n    \"status\": \"on_track\",\n    \"forecast\": \"2026-12-10\",\n    \"teamspaces\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_teamspace\",\n        \"name\": \"Platform\",\n        \"is_archived\": false\n      }\n    ],\n    \"dependencies\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"dependents\": [\n      {\n        \"gid\": \"12345\",\n        \"resource_type\": \"command_release\",\n        \"name\": \"Command API v1\"\n      }\n    ],\n    \"created_at\": \"2012-02-22T02:06:58.147Z\",\n    \"modified_at\": \"2012-02-22T02:06:58.147Z\",\n    \"permalink_url\": \"https://app.asana.com/1/12345/dev/release/987654\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[400] This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 400,
+              "status": "Bad Request",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[401] A valid authentication token was not provided with the request, so the API could not associate a user with the request.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[403] The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[404] Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 404,
+              "status": "Not Found",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[500] There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "releases",
+                    ":release_gid",
+                    "dependents",
+                    "remove"
+                  ],
+                  "variable": [
+                    {
+                      "key": "release_gid",
+                      "value": "987654",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the Command release.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "completed_at,created_at,dependencies,dependencies.name,dependents,dependents.name,description,due_on,forecast,html_description,is_completed,modified_at,name,owner,owner.name,permalink_url,start_on,status,teamspaces,teamspaces.is_archived,teamspaces.name,workspace,workspace.name",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 500,
+              "status": "Internal Server Error",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
         }
       ]
     },
