@@ -24,16 +24,26 @@ A failed upload, changed content, or ambiguous partial migration produces no rep
 Retain the snapshot and reconcile the remote state before retrying; the tool does
 not promise automatic rollback. Do not overwrite snapshots or commit their contents.
 
+Before the production move, merge the Codez tooling and Command metadata and
+wait for the matching product specs to reach Asana/openapi. Confirm split uploads
+are blocked by the missing report. Pause Codez's live export/docs workflow and
+Asana/openapi's live ReadMe workflow, and wait for in-flight runs to finish.
+
 After preview verification and approval of the release window, confirm ReadMe
 `stable` still points to `1.1`; stop and revise the rollout if it does not. Repeat
 with the explicit production version `1.1`, a new snapshot, and
 `--report .github/readme-command-migration.json`. Review and commit only that
 verified report to unlock normal split publication. Preview reports cannot unlock
 production. The report contains slugs and content hashes, not manual page bodies.
-Rerun the gated workflows after the report merges. Recreate or explicitly migrate
-older actor previews; preserve the saved migration-evidence previews.
+Keep Codez exports paused and confirm the checked-in product specs still match the
+migration inputs. Re-enable the public ReadMe workflow before merging the report;
+the gate remains closed until that merge triggers publication from the new commit.
+Rerunning an older failed run would use its old commit without the report.
+Recreate or explicitly migrate older actor previews; preserve the saved
+migration-evidence previews.
 
-Verify production URLs and manual content once more after normal publication.
-Keep the snapshot for recovery. Retire this tooling and its temporary publishing
-gate after the rollout is accepted; future moves of already published endpoints
-need a new explicit migration, while new endpoints use normal publishing.
+Verify production URLs and manual content once more after normal publication,
+then resume Codez exports. Keep the snapshot for recovery. Retire this tooling and
+its temporary publishing gate after the rollout is accepted. Future moves of
+already published endpoints need a new explicit migration; new endpoints use
+normal publishing.
