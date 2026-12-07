@@ -1939,6 +1939,18 @@ components:
         application/json:
           schema:
             $ref: '#/components/schemas/ErrorResponse'
+    TeamRemoveUserForbidden:
+      description: >-
+        The authentication and request syntax was valid but the server is
+        refusing to complete the request. This can happen if you try to read or
+        write to objects or properties that the user does not have access to.
+        Attempting to remove the billing owner of the workspace or organization
+        returns the error `cannot_remove_billing_owner` with the message "The
+        billing owner cannot be removed from a premium team."
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
     NotFound:
       description: >-
         Either the request method and path supplied do not specify a known
@@ -71193,6 +71205,9 @@ paths:
       description: >-
         The user making this call must be a member of the team in order to remove
         themselves or others.
+
+        A user who is the billing owner of the workspace or organization cannot be
+        removed from a team through this endpoint.
       tags:
         - Teams
       operationId: removeUserForTeam
@@ -71222,7 +71237,7 @@ paths:
         401:
           $ref: '#/components/responses/Unauthorized'
         403:
-          $ref: '#/components/responses/Forbidden'
+          $ref: '#/components/responses/TeamRemoveUserForbidden'
         404:
           $ref: '#/components/responses/NotFound'
         500:
