@@ -314,7 +314,7 @@ tags:
   - name: Command Coding Agent Sessions
     description: >-
       A coding agent session is a run of a third-party coding agent, such as
-      Cursor, Claude, Copilot or Codex, on a Command ticket or to-do.
+      Grok Build, Claude, Copilot or Codex, on a Command ticket or to-do.
   - name: Command Labels
     description: >-
       A label categorizes Command tickets. Each teamspace has its own labels,
@@ -53025,8 +53025,8 @@ components:
         A generic Asana Resource, containing a globally unique identifier.A generic
         Asana Resource, containing a globally unique identifier.
 
-        A *coding agent* is a third-party agent, such as Cursor, that can work on
-        Command tickets and to-dos.
+        A *coding agent* is a third-party agent, such as Grok Build, that can work
+        on Command tickets and to-dos.
       type: object
       properties:
         gid:
@@ -53043,9 +53043,13 @@ components:
           example: task
           x-insert-after: gid
         name:
-          description: The display name of the coding agent.
+          description: >-
+            The display name of the coding agent. The name can change, for
+            example when the agent's product is renamed, so use it to show
+            the agent or to let a user pick one. To refer to the agent
+            later, save its `gid`, which doesn't change when the name does.
           type: string
-          example: Cursor
+          example: Grok Build
       x-docs-overrides: &id061
         properties.resource_type.example: command_coding_agent
     CommandCodingAgentResponse:
@@ -53053,8 +53057,8 @@ components:
         A generic Asana Resource, containing a globally unique identifier.A generic
         Asana Resource, containing a globally unique identifier.
 
-        A *coding agent* is a third-party agent, such as Cursor, that can work on
-        Command tickets and to-dos.
+        A *coding agent* is a third-party agent, such as Grok Build, that can work
+        on Command tickets and to-dos.
       type: object
       properties:
         gid:
@@ -53071,9 +53075,13 @@ components:
           example: task
           x-insert-after: gid
         name:
-          description: The display name of the coding agent.
+          description: >-
+            The display name of the coding agent. The name can change, for
+            example when the agent's product is renamed, so use it to show
+            the agent or to let a user pick one. To refer to the agent
+            later, save its `gid`, which doesn't change when the name does.
           type: string
-          example: Cursor
+          example: Grok Build
         workspace:
           description: >-
             A generic Asana Resource, containing a globally unique identifier.A generic
@@ -53213,13 +53221,13 @@ components:
             A generic Asana Resource, containing a globally unique identifier.A generic
             Asana Resource, containing a globally unique identifier.
 
-            A *coding agent* is a third-party agent, such as Cursor, that can work
-            on Command tickets and to-dos.A generic Asana Resource, containing a globally
-            unique identifier.A generic Asana Resource, containing a globally unique
-            identifier.
+            A *coding agent* is a third-party agent, such as Grok Build, that can
+            work on Command tickets and to-dos.A generic Asana Resource, containing
+            a globally unique identifier.A generic Asana Resource, containing a globally
+            unique identifier.
 
-            A *coding agent* is a third-party agent, such as Cursor, that can work
-            on Command tickets and to-dos.
+            A *coding agent* is a third-party agent, such as Grok Build, that can
+            work on Command tickets and to-dos.
 
             The coding agent running the session.
           type: object
@@ -53238,9 +53246,13 @@ components:
               example: task
               x-insert-after: gid
             name:
-              description: The display name of the coding agent.
+              description: >-
+                The display name of the coding agent. The name can change, for
+                example when the agent's product is renamed, so use it to show
+                the agent or to let a user pick one. To refer to the agent
+                later, save its `gid`, which doesn't change when the name does.
               type: string
-              example: Cursor
+              example: Grok Build
           x-docs-overrides: *id061
           readOnly: true
         target:
@@ -54955,8 +54967,8 @@ components:
               A generic Asana Resource, containing a globally unique identifier.A
               generic Asana Resource, containing a globally unique identifier.
 
-              A *coding agent* is a third-party agent, such as Cursor, that can work
-              on Command tickets and to-dos.
+              A *coding agent* is a third-party agent, such as Grok Build, that can
+              work on Command tickets and to-dos.
             type: object
             properties:
               gid:
@@ -54973,9 +54985,13 @@ components:
                 example: task
                 x-insert-after: gid
               name:
-                description: The display name of the coding agent.
+                description: >-
+                  The display name of the coding agent. The name can change, for
+                  example when the agent's product is renamed, so use it to show
+                  the agent or to let a user pick one. To refer to the agent
+                  later, save its `gid`, which doesn't change when the name does.
                 type: string
-                example: Cursor
+                example: Grok Build
             x-docs-overrides: *id061
         coding_agent_sessions:
           description: >-
@@ -55611,8 +55627,8 @@ components:
               A generic Asana Resource, containing a globally unique identifier.A
               generic Asana Resource, containing a globally unique identifier.
 
-              A *coding agent* is a third-party agent, such as Cursor, that can work
-              on Command tickets and to-dos.
+              A *coding agent* is a third-party agent, such as Grok Build, that can
+              work on Command tickets and to-dos.
             type: object
             properties:
               gid:
@@ -55629,9 +55645,13 @@ components:
                 example: task
                 x-insert-after: gid
               name:
-                description: The display name of the coding agent.
+                description: >-
+                  The display name of the coding agent. The name can change, for
+                  example when the agent's product is renamed, so use it to show
+                  the agent or to let a user pick one. To refer to the agent
+                  later, save its `gid`, which doesn't change when the name does.
                 type: string
-                example: Cursor
+                example: Grok Build
             x-docs-overrides: *id061
         created_at:
           description: The time at which the to-do was created.
@@ -58252,7 +58272,7 @@ paths:
       description: |-
         <b>Required scope: </b><code>command_coding_agents:read</code>
 
-        Returns compact records for the coding agents turned on in a workspace.
+        Returns compact records for the coding agents turned on in a workspace. To start sessions with one of them, let the user pick it by name, save its `gid`, and pass that as `coding_agent` when creating a session. While Cursor is being renamed to Grok Build, the same agent can be returned with either name; its `gid` doesn't change.
       tags:
         - Command Coding Agent Sessions
       operationId: getCommandCodingAgents
