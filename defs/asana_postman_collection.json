@@ -26945,12 +26945,22 @@
                   "type": "string",
                   "disabled": false,
                   "description": {
-                    "content": "Globally unique identifier for the Command ticket.",
+                    "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                     "type": "text/markdown"
                   }
                 }
               ],
               "query": [
+                {
+                  "key": "workspace",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": true,
+                  "description": {
+                    "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                    "type": "text/markdown"
+                  }
+                },
                 {
                   "key": "opt_pretty",
                   "value": "True",
@@ -27000,12 +27010,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27071,12 +27091,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27142,12 +27172,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27213,12 +27253,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27284,12 +27334,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27355,12 +27415,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27428,12 +27498,22 @@
                   "type": "string",
                   "disabled": false,
                   "description": {
-                    "content": "Globally unique identifier for the Command ticket.",
+                    "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                     "type": "text/markdown"
                   }
                 }
               ],
               "query": [
+                {
+                  "key": "workspace",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": true,
+                  "description": {
+                    "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                    "type": "text/markdown"
+                  }
+                },
                 {
                   "key": "opt_pretty",
                   "value": "True",
@@ -27491,12 +27571,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27562,12 +27652,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27633,12 +27733,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27704,12 +27814,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27775,12 +27895,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27846,12 +27976,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -27919,12 +28059,22 @@
                   "type": "string",
                   "disabled": false,
                   "description": {
-                    "content": "Globally unique identifier for the Command ticket.",
+                    "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                     "type": "text/markdown"
                   }
                 }
               ],
               "query": [
+                {
+                  "key": "workspace",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": true,
+                  "description": {
+                    "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                    "type": "text/markdown"
+                  }
+                },
                 {
                   "key": "opt_pretty",
                   "value": "True",
@@ -27964,12 +28114,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28025,12 +28185,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28086,12 +28256,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28147,12 +28327,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28208,12 +28398,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28269,12 +28469,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28334,12 +28544,22 @@
                   "type": "string",
                   "disabled": false,
                   "description": {
-                    "content": "Globally unique identifier for the Command ticket.",
+                    "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                     "type": "text/markdown"
                   }
                 }
               ],
               "query": [
+                {
+                  "key": "workspace",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": true,
+                  "description": {
+                    "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                    "type": "text/markdown"
+                  }
+                },
                 {
                   "key": "opt_pretty",
                   "value": "True",
@@ -28399,12 +28619,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28472,12 +28702,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28545,12 +28785,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28618,12 +28868,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28691,12 +28951,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28764,12 +29034,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28839,12 +29119,22 @@
                   "type": "string",
                   "disabled": false,
                   "description": {
-                    "content": "Globally unique identifier for the Command ticket.",
+                    "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                     "type": "text/markdown"
                   }
                 }
               ],
               "query": [
+                {
+                  "key": "workspace",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": true,
+                  "description": {
+                    "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                    "type": "text/markdown"
+                  }
+                },
                 {
                   "key": "opt_pretty",
                   "value": "True",
@@ -28904,12 +29194,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -28977,12 +29277,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -29050,12 +29360,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -29123,12 +29443,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -29196,12 +29526,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -29269,12 +29609,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -30739,12 +31089,22 @@
                   "type": "string",
                   "disabled": false,
                   "description": {
-                    "content": "Globally unique identifier for the Command ticket.",
+                    "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                     "type": "text/markdown"
                   }
                 }
               ],
               "query": [
+                {
+                  "key": "workspace",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": true,
+                  "description": {
+                    "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                    "type": "text/markdown"
+                  }
+                },
                 {
                   "key": "opt_pretty",
                   "value": "True",
@@ -30803,12 +31163,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -30875,12 +31245,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -30947,12 +31327,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -31019,12 +31409,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -31091,12 +31491,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",
@@ -31163,12 +31573,22 @@
                       "type": "string",
                       "disabled": false,
                       "description": {
-                        "content": "Globally unique identifier for the Command ticket.",
+                        "content": "Globally unique identifier for the Command ticket, or its short ID, such as `ENG-42`. A short ID needs the `workspace` parameter.",
                         "type": "text/markdown"
                       }
                     }
                   ],
                   "query": [
+                    {
+                      "key": "workspace",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Globally unique identifier for the workspace to look up a ticket short ID in. Required when `ticket_gid` is a short ID.",
+                        "type": "text/markdown"
+                      }
+                    },
                     {
                       "key": "opt_pretty",
                       "value": "True",

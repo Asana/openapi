@@ -1530,12 +1530,23 @@ components:
       name: ticket_gid
       in: path
       description: >-
-        Globally unique identifier for the Command ticket.
+        Globally unique identifier for the Command ticket, or its short ID, such
+        as `ENG-42`. A short ID needs the `workspace` parameter.
       required: true
       schema:
         type: string
       example: '321654'
       x-env-variable: ticket
+    ticket_workspace_query_param:
+      name: workspace
+      in: query
+      description: >-
+        Globally unique identifier for the workspace to look up a ticket short ID
+        in. Required when `ticket_gid` is a short ID.
+      schema:
+        type: string
+      example: '12345'
+      x-env-variable: workspace
     time_period_path_gid:
       name: time_period_gid
       in: path
@@ -19581,6 +19592,7 @@ paths:
   /command/tickets/{ticket_gid}:
     parameters:
       - $ref: '#/components/parameters/ticket_path_gid'
+      - $ref: '#/components/parameters/ticket_workspace_query_param'
       - $ref: '#/components/parameters/pretty'
     get:
       summary: Get a ticket
@@ -19932,6 +19944,7 @@ paths:
   /command/tickets/{ticket_gid}/labels/add:
     parameters:
       - $ref: '#/components/parameters/ticket_path_gid'
+      - $ref: '#/components/parameters/ticket_workspace_query_param'
       - $ref: '#/components/parameters/pretty'
     post:
       summary: Add labels to a ticket
@@ -20098,6 +20111,7 @@ paths:
   /command/tickets/{ticket_gid}/labels/remove:
     parameters:
       - $ref: '#/components/parameters/ticket_path_gid'
+      - $ref: '#/components/parameters/ticket_workspace_query_param'
       - $ref: '#/components/parameters/pretty'
     post:
       summary: Remove labels from a ticket
@@ -20467,6 +20481,7 @@ paths:
   /command/tickets/{ticket_gid}/todos:
     parameters:
       - $ref: '#/components/parameters/ticket_path_gid'
+      - $ref: '#/components/parameters/ticket_workspace_query_param'
       - $ref: '#/components/parameters/pretty'
     post:
       summary: Create a to-do
