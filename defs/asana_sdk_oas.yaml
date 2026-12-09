@@ -55383,10 +55383,10 @@ components:
           description: >-
             The gid of the teamspace to put the ticket in, or `null` to take the
             ticket out of its teamspace. Moving a ticket to another teamspace
-            sets its work stage to the new teamspace's unplanned stage when
-            available and the ticket is unplanned, or to its not started stage
-            otherwise. An explicit `work_stage` in the same request takes
-            precedence. `null` needs the ticket to be in at least one release.
+            sets its work stage to the new teamspace's unplanned stage for
+            unplanned tickets, or to its not started stage otherwise. An explicit
+            `work_stage` in the same request takes precedence. `null` needs the
+            ticket to be in at least one release.
           type: string
           nullable: true
           example: '12345'
