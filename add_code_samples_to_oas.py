@@ -1,8 +1,9 @@
 import os
 import re
+import sys
 import ruamel.yaml
 
-ASANA_OAS_DIR = './defs/asana_oas.yaml'
+ASANA_OAS_DIR = sys.argv[1] if len(sys.argv) > 1 else './defs/asana_oas.yaml'
 LANGUAGES = ['java', 'node', 'python', 'php', 'ruby']
 
 # ReadMe code configurations

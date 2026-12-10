@@ -49,3 +49,11 @@ checkout_version_client_lib "https://github.com/Asana/python-asana.git" build/py
 
 # Run script to add client library sample code to OpenAPI Spec file
 python add_code_samples_to_oas.py
+
+if [[ -f docs/asana.yaml ]]; then
+	cp defs/asana_oas.yaml docs/asana.yaml
+fi
+
+if [[ -f docs/combined.yaml ]]; then
+	python add_code_samples_to_oas.py docs/combined.yaml
+fi
