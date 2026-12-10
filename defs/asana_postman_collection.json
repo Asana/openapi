@@ -15332,6 +15332,2488 @@
       ]
     },
     {
+      "name": "Command Memberships",
+      "description": {
+        "content": "A membership represents a user or team's direct access to a Command teamspace, release or ticket.",
+        "type": "text/markdown"
+      },
+      "item": [
+        {
+          "name": "Get memberships on a Command object",
+          "request": {
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "command",
+                "memberships"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "opt_pretty",
+                  "value": "True",
+                  "type": "boolean",
+                  "disabled": true,
+                  "description": {
+                    "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "parent",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": false,
+                  "description": {
+                    "content": "The gid of the Command teamspace, release or ticket to list direct memberships for.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "member",
+                  "value": "67890",
+                  "type": "string",
+                  "disabled": true,
+                  "description": {
+                    "content": "The gid of a user or team. When provided, only that member's direct membership on `parent` is returned.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "limit",
+                  "value": "50",
+                  "type": "integer",
+                  "disabled": true,
+                  "description": {
+                    "content": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "offset",
+                  "value": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+                  "type": "string",
+                  "disabled": true,
+                  "description": {
+                    "content": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "opt_fields",
+                  "value": "access_level,member,member.name,offset,parent,path,resource_subtype,uri",
+                  "type": "array",
+                  "disabled": true,
+                  "description": {
+                    "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                    "type": "text/markdown"
+                  }
+                }
+              ]
+            },
+            "body": null,
+            "description": {
+              "content": "<b>Required scope: </b><code>command_tickets:read</code>\n\n<b>Required scope: </b><code>command_releases:read</code>\n\n<b>Required scope: </b><code>command_teamspaces:read</code>\n\nReturns compact records for direct memberships on a Command teamspace, release or ticket. People who only have access through a teamspace or release are not listed. Requires the read scope for `parent`'s type.\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | array[object] |  |  |\n| `data[].gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data[].resource_type` | string |  | The base type of this resource. |\n| `data[].resource_subtype` | string | `command_teamspace_membership`, `command_release_membership`, `command_ticket_membership` | The subtype of the Command membership. |\n| `data[].parent` | object |  | A *teamspace* is where a software team plans and tracks its work in Command. |\n| `data[].parent.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data[].parent.resource_type` | string |  | The base type of this resource. |\n| `data[].parent.name` | string |  | The name of the teamspace. |\n| `data[].parent.is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data[].member` | object |  | A *member* object represents either a team or user. |\n| `data[].member.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data[].member.resource_type` | string |  | The type of the member (team or user) |\n| `data[].member.name` | string |  | The name of the member |\n| `data[].access_level` | string | `admin`, `editor`, `commenter`, `viewer` | The member's access level on the parent. `null` for ticket memberships, which do not have access levels. |\n| `next_page` | object |  | *Conditional*. This property is only present when a limit query parameter is provided in the request. When making a paginated request, the API will return a number of results as specified by the limit parameter. If more results exist, then the response will contain a next_page attribute, which will include an offset, a relative path attribute, and a full uri attribute. If there are no more pages available, next_page will be null and no offset will be provided. Note that an offset token will expire after some time, as data may have changed. |\n| `next_page.offset` | string |  | Pagination offset for the request. |\n| `next_page.path` | string |  | A relative path containing the query parameters to fetch for next_page |\n| `next_page.uri` | string(uri) |  | A full uri containing the query parameters to fetch for next_page |",
+              "type": "text/markdown"
+            }
+          },
+          "response": [
+            {
+              "name": "[200] Successfully retrieved the memberships.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "parent",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "The gid of the Command teamspace, release or ticket to list direct memberships for.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "member",
+                      "value": "67890",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "The gid of a user or team. When provided, only that member's direct membership on `parent` is returned.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "type": "integer",
+                      "disabled": true,
+                      "description": {
+                        "content": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "offset",
+                      "value": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,offset,parent,path,resource_subtype,uri",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": [\n    {\n      \"gid\": \"12345\",\n      \"resource_type\": \"membership\",\n      \"resource_subtype\": \"command_teamspace_membership\",\n      \"parent\": \"<value>\",\n      \"member\": {\n        \"gid\": \"12345\",\n        \"resource_type\": \"user\",\n        \"name\": \"Greg Sanchez\"\n      },\n      \"access_level\": \"editor\"\n    }\n  ],\n  \"next_page\": {\n    \"offset\": \"eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9\",\n    \"path\": \"/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9\",\n    \"uri\": \"https://app.asana.com/api/1.0/tasks/12345/attachments?limit=2&offset=eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[400] This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "parent",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "The gid of the Command teamspace, release or ticket to list direct memberships for.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "member",
+                      "value": "67890",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "The gid of a user or team. When provided, only that member's direct membership on `parent` is returned.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "type": "integer",
+                      "disabled": true,
+                      "description": {
+                        "content": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "offset",
+                      "value": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,offset,parent,path,resource_subtype,uri",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 400,
+              "status": "Bad Request",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[401] A valid authentication token was not provided with the request, so the API could not associate a user with the request.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "parent",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "The gid of the Command teamspace, release or ticket to list direct memberships for.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "member",
+                      "value": "67890",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "The gid of a user or team. When provided, only that member's direct membership on `parent` is returned.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "type": "integer",
+                      "disabled": true,
+                      "description": {
+                        "content": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "offset",
+                      "value": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,offset,parent,path,resource_subtype,uri",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[403] The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "parent",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "The gid of the Command teamspace, release or ticket to list direct memberships for.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "member",
+                      "value": "67890",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "The gid of a user or team. When provided, only that member's direct membership on `parent` is returned.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "type": "integer",
+                      "disabled": true,
+                      "description": {
+                        "content": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "offset",
+                      "value": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,offset,parent,path,resource_subtype,uri",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[404] Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "parent",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "The gid of the Command teamspace, release or ticket to list direct memberships for.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "member",
+                      "value": "67890",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "The gid of a user or team. When provided, only that member's direct membership on `parent` is returned.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "type": "integer",
+                      "disabled": true,
+                      "description": {
+                        "content": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "offset",
+                      "value": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,offset,parent,path,resource_subtype,uri",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 404,
+              "status": "Not Found",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[500] There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "parent",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "The gid of the Command teamspace, release or ticket to list direct memberships for.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "member",
+                      "value": "67890",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "The gid of a user or team. When provided, only that member's direct membership on `parent` is returned.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "limit",
+                      "value": "50",
+                      "type": "integer",
+                      "disabled": true,
+                      "description": {
+                        "content": "Results per page.\nThe number of objects to return per page. The value must be between 1 and 100.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "offset",
+                      "value": "eyJ0eXAiOJiKV1iQLCJhbGciOiJIUzI1NiJ9",
+                      "type": "string",
+                      "disabled": true,
+                      "description": {
+                        "content": "Offset token.\nAn offset to the next page returned by the API. A pagination request will return an offset token, which can be used as an input parameter to the next request. If an offset is not passed in, the API will return the first page of results.\n*Note: You can only pass in an offset that was returned to you via a previously paginated request.*",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,offset,parent,path,resource_subtype,uri",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 500,
+              "status": "Internal Server Error",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Add a member to a Command object",
+          "request": {
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "command",
+                "memberships"
+              ],
+              "variable": [],
+              "query": [
+                {
+                  "key": "opt_pretty",
+                  "value": "True",
+                  "type": "boolean",
+                  "disabled": true,
+                  "description": {
+                    "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "opt_fields",
+                  "value": "access_level,member,member.name,parent,resource_subtype",
+                  "type": "array",
+                  "disabled": true,
+                  "description": {
+                    "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                    "type": "text/markdown"
+                  }
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"parent\": \"12345\",\n    \"member\": \"67890\",\n    \"access_level\": \"admin\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": {
+              "content": "<b>Required scope: </b><code>command_tickets:write</code>\n\n<b>Required scope: </b><code>command_releases:write</code>\n\n<b>Required scope: </b><code>command_teamspaces:write</code>\n\nAdds a user or team as a direct member of a Command teamspace, release or ticket. Tickets accept users only; each is stored as a viewer, also becomes a follower, and is returned with `access_level: null`. To add several members, send one request per member, for example through `POST /batch`. Requires sharing permission on `parent` and the write scope for `parent`'s type.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.parent` | string (required) |  | The gid of the Command teamspace, release or ticket to add the member to. |\n| `data.member` | string (required) |  | The gid of the user or team to add. |\n| `data.access_level` | string | `admin`, `editor`, `commenter`, `viewer` | The member's access level. Defaults to the parent's default access level, or your own level if that is lower. Not accepted for a ticket parent. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A user or team's direct membership on a Command teamspace, release or ticket. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.resource_subtype` | string | `command_teamspace_membership`, `command_release_membership`, `command_ticket_membership` | The subtype of the Command membership. |\n| `data.parent` | object |  | A *teamspace* is where a software team plans and tracks its work in Command. |\n| `data.parent.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.parent.resource_type` | string |  | The base type of this resource. |\n| `data.parent.name` | string |  | The name of the teamspace. |\n| `data.parent.is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.member` | object |  | A *member* object represents either a team or user. |\n| `data.member.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.member.resource_type` | string |  | The type of the member (team or user) |\n| `data.member.name` | string |  | The name of the member |\n| `data.access_level` | string | `admin`, `editor`, `commenter`, `viewer` | The member's access level on the parent. `null` for ticket memberships, which do not have access levels. |",
+              "type": "text/markdown"
+            }
+          },
+          "response": [
+            {
+              "name": "[201] Successfully added the member.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 201,
+              "status": "Created",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"membership\",\n    \"resource_subtype\": \"command_teamspace_membership\",\n    \"parent\": \"<value>\",\n    \"member\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"access_level\": \"editor\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[400] This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 400,
+              "status": "Bad Request",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[401] A valid authentication token was not provided with the request, so the API could not associate a user with the request.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[403] The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[404] Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 404,
+              "status": "Not Found",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[500] There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.",
+              "originalRequest": {
+                "method": "POST",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships"
+                  ],
+                  "variable": [],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 500,
+              "status": "Internal Server Error",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Get a Command membership",
+          "request": {
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "command",
+                "memberships",
+                ":membership_gid"
+              ],
+              "variable": [
+                {
+                  "key": "membership_gid",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": false,
+                  "description": {
+                    "content": "Globally unique identifier for the membership.",
+                    "type": "text/markdown"
+                  }
+                }
+              ],
+              "query": [
+                {
+                  "key": "opt_pretty",
+                  "value": "True",
+                  "type": "boolean",
+                  "disabled": true,
+                  "description": {
+                    "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "opt_fields",
+                  "value": "access_level,member,member.name,parent,resource_subtype",
+                  "type": "array",
+                  "disabled": true,
+                  "description": {
+                    "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                    "type": "text/markdown"
+                  }
+                }
+              ]
+            },
+            "body": null,
+            "description": {
+              "content": "<b>Required scope: </b><code>command_tickets:read</code>\n\n<b>Required scope: </b><code>command_releases:read</code>\n\n<b>Required scope: </b><code>command_teamspaces:read</code>\n\nReturns the record for a single direct membership on a Command teamspace, release or ticket. The gid of anything that isn't such a membership returns 404. Requires the read scope for the membership parent's type.\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A user or team's direct membership on a Command teamspace, release or ticket. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.resource_subtype` | string | `command_teamspace_membership`, `command_release_membership`, `command_ticket_membership` | The subtype of the Command membership. |\n| `data.parent` | object |  | A *teamspace* is where a software team plans and tracks its work in Command. |\n| `data.parent.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.parent.resource_type` | string |  | The base type of this resource. |\n| `data.parent.name` | string |  | The name of the teamspace. |\n| `data.parent.is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.member` | object |  | A *member* object represents either a team or user. |\n| `data.member.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.member.resource_type` | string |  | The type of the member (team or user) |\n| `data.member.name` | string |  | The name of the member |\n| `data.access_level` | string | `admin`, `editor`, `commenter`, `viewer` | The member's access level on the parent. `null` for ticket memberships, which do not have access levels. |",
+              "type": "text/markdown"
+            }
+          },
+          "response": [
+            {
+              "name": "[200] Successfully retrieved the membership.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"membership\",\n    \"resource_subtype\": \"command_teamspace_membership\",\n    \"parent\": \"<value>\",\n    \"member\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"access_level\": \"editor\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[400] This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 400,
+              "status": "Bad Request",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[401] A valid authentication token was not provided with the request, so the API could not associate a user with the request.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[403] The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[404] Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 404,
+              "status": "Not Found",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[500] There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.",
+              "originalRequest": {
+                "method": "GET",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 500,
+              "status": "Internal Server Error",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Update a Command membership",
+          "request": {
+            "method": "PUT",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "command",
+                "memberships",
+                ":membership_gid"
+              ],
+              "variable": [
+                {
+                  "key": "membership_gid",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": false,
+                  "description": {
+                    "content": "Globally unique identifier for the membership.",
+                    "type": "text/markdown"
+                  }
+                }
+              ],
+              "query": [
+                {
+                  "key": "opt_pretty",
+                  "value": "True",
+                  "type": "boolean",
+                  "disabled": true,
+                  "description": {
+                    "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                    "type": "text/markdown"
+                  }
+                },
+                {
+                  "key": "opt_fields",
+                  "value": "access_level,member,member.name,parent,resource_subtype",
+                  "type": "array",
+                  "disabled": true,
+                  "description": {
+                    "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                    "type": "text/markdown"
+                  }
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"data\": {\n    \"access_level\": \"admin\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": {
+              "content": "<b>Required scope: </b><code>command_tickets:write</code>\n\n<b>Required scope: </b><code>command_releases:write</code>\n\n<b>Required scope: </b><code>command_teamspaces:write</code>\n\nChanges the access level of a direct membership on a Command teamspace, release or ticket. The gid of anything that isn't such a membership returns 404. Teamspace and release memberships accept `admin`, `editor`, `commenter` or `viewer`. Ticket memberships return `invalid_access_level`. A change that would leave the parent without an admin returns 403 `last_admin_required`. Requires sharing permission on the parent, permission to edit the membership's access level, and the write scope for the parent's type.\n\n## Request Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  |  |\n| `data.access_level` | string (required) | `admin`, `editor`, `commenter`, `viewer` | The new access level for the member. |\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | A user or team's direct membership on a Command teamspace, release or ticket. |\n| `data.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.resource_type` | string |  | The base type of this resource. |\n| `data.resource_subtype` | string | `command_teamspace_membership`, `command_release_membership`, `command_ticket_membership` | The subtype of the Command membership. |\n| `data.parent` | object |  | A *teamspace* is where a software team plans and tracks its work in Command. |\n| `data.parent.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.parent.resource_type` | string |  | The base type of this resource. |\n| `data.parent.name` | string |  | The name of the teamspace. |\n| `data.parent.is_archived` | boolean |  | *Read-only*. True if the teamspace is archived, false if not. |\n| `data.member` | object |  | A *member* object represents either a team or user. |\n| `data.member.gid` | string |  | Globally unique identifier of the resource, as a string. |\n| `data.member.resource_type` | string |  | The type of the member (team or user) |\n| `data.member.name` | string |  | The name of the member |\n| `data.access_level` | string | `admin`, `editor`, `commenter`, `viewer` | The member's access level on the parent. `null` for ticket memberships, which do not have access levels. |",
+              "type": "text/markdown"
+            }
+          },
+          "response": [
+            {
+              "name": "[200] Successfully updated the membership.",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {\n    \"gid\": \"12345\",\n    \"resource_type\": \"membership\",\n    \"resource_subtype\": \"command_teamspace_membership\",\n    \"parent\": \"<value>\",\n    \"member\": {\n      \"gid\": \"12345\",\n      \"resource_type\": \"user\",\n      \"name\": \"Greg Sanchez\"\n    },\n    \"access_level\": \"editor\"\n  }\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[400] This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 400,
+              "status": "Bad Request",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[401] A valid authentication token was not provided with the request, so the API could not associate a user with the request.",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[403] The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[404] Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 404,
+              "status": "Not Found",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[500] There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.",
+              "originalRequest": {
+                "method": "PUT",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    },
+                    {
+                      "key": "opt_fields",
+                      "value": "access_level,member,member.name,parent,resource_subtype",
+                      "type": "array",
+                      "disabled": true,
+                      "description": {
+                        "content": "This endpoint returns a resource which excludes some properties by default. To include those optional properties, set this query parameter to a comma-separated list of the properties you wish to include. Properties can include nested fields. To learn more, see the [input/output options guide](https://developers.asana.com/docs/inputoutput-options#selecting-nested-fields).",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 500,
+              "status": "Internal Server Error",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        },
+        {
+          "name": "Delete a Command membership",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "command",
+                "memberships",
+                ":membership_gid"
+              ],
+              "variable": [
+                {
+                  "key": "membership_gid",
+                  "value": "12345",
+                  "type": "string",
+                  "disabled": false,
+                  "description": {
+                    "content": "Globally unique identifier for the membership.",
+                    "type": "text/markdown"
+                  }
+                }
+              ],
+              "query": [
+                {
+                  "key": "opt_pretty",
+                  "value": "True",
+                  "type": "boolean",
+                  "disabled": true,
+                  "description": {
+                    "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                    "type": "text/markdown"
+                  }
+                }
+              ]
+            },
+            "body": null,
+            "description": {
+              "content": "<b>Required scope: </b><code>command_tickets:write</code>\n\n<b>Required scope: </b><code>command_releases:write</code>\n\n<b>Required scope: </b><code>command_teamspaces:write</code>\n\nRemoves a member from a Command teamspace, release or ticket. Removing a ticket member also removes them as a follower. The gid of anything that isn't such a membership returns 404. Removing the last admin returns 403 `last_admin_required`. Requires sharing permission on the parent and the write scope for the parent's type. Returns an empty data record.\n\n## Response Body:\n\n| Field | Type | Enum Values | Description |\n|-------|------|-------------|-------------|\n| `data` | object |  | An empty object. Some endpoints do not return an object on success. The success is conveyed through a 2-- status code and returning an empty object. |",
+              "type": "text/markdown"
+            }
+          },
+          "response": [
+            {
+              "name": "[200] Successfully deleted the membership.",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 200,
+              "status": "OK",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"data\": {}\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[400] This usually occurs because of a missing or malformed parameter. Check the documentation and the syntax of your request and try again.",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 400,
+              "status": "Bad Request",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[401] A valid authentication token was not provided with the request, so the API could not associate a user with the request.",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 401,
+              "status": "Unauthorized",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[403] The authentication and request syntax was valid but the server is refusing to complete the request. This can happen if you try to read or write to objects or properties that the user does not have access to.",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 403,
+              "status": "Forbidden",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[404] Either the request method and path supplied do not specify a known action in the API, or the object specified by the request does not exist.",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 404,
+              "status": "Not Found",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            },
+            {
+              "name": "[500] There was a problem on Asana’s end. In the event of a server error the response body should contain an error phrase. These phrases can be used by Asana support to quickly look up the incident that caused the server error. Some errors are due to server load, and will not supply an error phrase.",
+              "originalRequest": {
+                "method": "DELETE",
+                "url": {
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "command",
+                    "memberships",
+                    ":membership_gid"
+                  ],
+                  "variable": [
+                    {
+                      "key": "membership_gid",
+                      "value": "12345",
+                      "type": "string",
+                      "disabled": false,
+                      "description": {
+                        "content": "Globally unique identifier for the membership.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ],
+                  "query": [
+                    {
+                      "key": "opt_pretty",
+                      "value": "True",
+                      "type": "boolean",
+                      "disabled": true,
+                      "description": {
+                        "content": "Provides “pretty” output.\nProvides the response in a “pretty” format. In the case of JSON this means doing proper line breaking and indentation to make it readable. This will take extra time and increase the response size so it is advisable only to use this during debugging.",
+                        "type": "text/markdown"
+                      }
+                    }
+                  ]
+                },
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {}
+              },
+              "code": 500,
+              "status": "Internal Server Error",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"errors\": [\n    {\n      \"message\": \"project: Missing input\",\n      \"help\": \"For more information on API status codes and how to handle them, read the docs on errors: https://asana.github.io/developer-docs/#errors'\",\n      \"phrase\": \"6 sad squid snuggle softly\"\n    }\n  ]\n}",
+              "_postman_previewlanguage": "json"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "Command Releases",
       "description": {
         "content": "A release groups Command tickets that ship together. Behind it is an Asana project with the Command release custom type.",

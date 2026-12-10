@@ -319,6 +319,10 @@ tags:
     description: >-
       A label categorizes Command tickets. Each teamspace has its own labels,
       so label requests name the teamspace.
+  - name: Command Memberships
+    description: >-
+      A membership represents a user or team's direct access to a Command
+      teamspace, release or ticket.
   - name: Command Releases
     description: >-
       A release groups Command tickets that ship together. Behind it is an
@@ -2068,6 +2072,16 @@ components:
         application/json; charset=UTF-8:
           schema:
             $ref: '#/components/schemas/CommandLabelCompactData'
+    CommandMembershipCompactArray:
+      content:
+        application/json; charset=UTF-8:
+          schema:
+            $ref: '#/components/schemas/CommandMembershipCompactArray'
+    CommandMembershipCompactData:
+      content:
+        application/json; charset=UTF-8:
+          schema:
+            $ref: '#/components/schemas/CommandMembershipCompactData'
     CommandReleaseResponseArray:
       content:
         application/json; charset=UTF-8:
@@ -53303,7 +53317,7 @@ components:
                   readOnly: true
                   nullable: true
                   example: CODE-42
-              x-docs-overrides: &id066
+              x-docs-overrides: &id063
                 properties.resource_type.example: command_ticket
             - description: >-
                 A generic Asana Resource, containing a globally unique identifier.A
@@ -53454,7 +53468,7 @@ components:
             The color of the label. Defaults to `none`.
           type: string
           example: blue
-      x-docs-overrides: &id065
+      x-docs-overrides: &id066
         properties.resource_type.example: command_label
     CommandLabelCreateRequest:
       type: object
@@ -53491,6 +53505,174 @@ components:
       required:
         - teamspace
         - name
+    CommandMembershipCompact:
+      description: >-
+        A generic Asana Resource, containing a globally unique identifier.A generic
+        Asana Resource, containing a globally unique identifier.
+
+        A user or team's direct membership on a Command teamspace, release or ticket.
+      type: object
+      properties:
+        gid:
+          description: >-
+            Globally unique identifier of the resource, as a string.
+          type: string
+          readOnly: true
+          example: '12345'
+          x-insert-after: false
+        resource_type:
+          description: The base type of this resource.
+          type: string
+          readOnly: true
+          example: task
+          x-insert-after: gid
+        resource_subtype:
+          description: The subtype of the Command membership.
+          type: string
+          enum:
+            - command_teamspace_membership
+            - command_release_membership
+            - command_ticket_membership
+          readOnly: true
+          example: command_teamspace_membership
+        parent:
+          description: >-
+            The Command teamspace, release or ticket the user or team is a
+            member of.
+          readOnly: true
+          oneOf:
+            - description: >-
+                A generic Asana Resource, containing a globally unique identifier.A
+                generic Asana Resource, containing a globally unique identifier.
+
+                A *teamspace* is where a software team plans and tracks its work in
+                Command.
+              type: object
+              properties:
+                gid:
+                  description: >-
+                    Globally unique identifier of the resource, as a string.
+                  type: string
+                  readOnly: true
+                  example: '12345'
+                  x-insert-after: false
+                resource_type:
+                  description: The base type of this resource.
+                  type: string
+                  readOnly: true
+                  example: task
+                  x-insert-after: gid
+                name:
+                  description: The name of the teamspace.
+                  type: string
+                  example: Platform
+                is_archived:
+                  description: >-
+                    *Read-only*. True if the teamspace is archived, false if not.
+                  type: boolean
+                  readOnly: true
+                  example: false
+              x-docs-overrides: &id065
+                properties.resource_type.example: command_teamspace
+            - description: >-
+                A generic Asana Resource, containing a globally unique identifier.A
+                generic Asana Resource, containing a globally unique identifier.
+
+                A *release* groups Command tickets that ship together.
+              type: object
+              properties:
+                gid:
+                  description: >-
+                    Globally unique identifier of the resource, as a string.
+                  type: string
+                  readOnly: true
+                  example: '12345'
+                  x-insert-after: false
+                resource_type:
+                  description: The base type of this resource.
+                  type: string
+                  readOnly: true
+                  example: task
+                  x-insert-after: gid
+                name:
+                  description: The name of the release.
+                  type: string
+                  example: Command API v1
+              x-docs-overrides: &id064
+                properties.resource_type.example: command_release
+            - description: >-
+                A generic Asana Resource, containing a globally unique identifier.A
+                generic Asana Resource, containing a globally unique identifier.
+
+                A *ticket* is a piece of work in a Command teamspace, a release, or
+                both.
+              type: object
+              properties:
+                gid:
+                  description: >-
+                    Globally unique identifier of the resource, as a string.
+                  type: string
+                  readOnly: true
+                  example: '12345'
+                  x-insert-after: false
+                resource_type:
+                  description: The base type of this resource.
+                  type: string
+                  readOnly: true
+                  example: task
+                  x-insert-after: gid
+                name:
+                  description: The name of the ticket.
+                  type: string
+                  example: Add the to-do endpoints
+                short_id:
+                  description: >-
+                    Human-readable ID made of the teamspace's ticket prefix and a
+                    number. `null` when the ticket has no teamspace.
+                  type: string
+                  readOnly: true
+                  nullable: true
+                  example: CODE-42
+              x-docs-overrides: *id063
+        member:
+          description: >-
+            A generic Asana Resource, containing a globally unique identifier.A generic
+            Asana Resource, containing a globally unique identifier.
+
+            A *member* object represents either a team or user.
+          type: object
+          properties:
+            gid:
+              description: >-
+                Globally unique identifier of the resource, as a string.
+              type: string
+              readOnly: true
+              example: '12345'
+              x-insert-after: false
+            resource_type:
+              type: string
+              description: The type of the member (team or user)
+              example: user
+            name:
+              type: string
+              description: The name of the member
+              example: Greg Sanchez
+          x-docs-overrides: *id022
+        access_level:
+          description: >-
+            The member's access level on the parent. `null` for ticket
+            memberships, which do not have access levels.
+          type: string
+          enum:
+            - admin
+            - editor
+            - commenter
+            - viewer
+          readOnly: true
+          nullable: true
+          example: editor
+      x-docs-overrides:
+        properties.resource_type.example: membership
     CommandReleaseCompact:
       description: >-
         A generic Asana Resource, containing a globally unique identifier.A generic
@@ -53516,8 +53698,7 @@ components:
           description: The name of the release.
           type: string
           example: Command API v1
-      x-docs-overrides: &id063
-        properties.resource_type.example: command_release
+      x-docs-overrides: *id064
     CommandReleaseResponse:
       description: >-
         A generic Asana Resource, containing a globally unique identifier.A generic
@@ -53711,8 +53892,7 @@ components:
                 type: boolean
                 readOnly: true
                 example: false
-            x-docs-overrides: &id064
-              properties.resource_type.example: command_teamspace
+            x-docs-overrides: *id065
         dependencies:
           description: >-
             [Opt In](/docs/inputoutput-options). The releases this release
@@ -53744,7 +53924,7 @@ components:
                 description: The name of the release.
                 type: string
                 example: Command API v1
-            x-docs-overrides: *id063
+            x-docs-overrides: *id064
         dependents:
           description: >-
             [Opt In](/docs/inputoutput-options). The releases waiting on this
@@ -53776,7 +53956,7 @@ components:
                 description: The name of the release.
                 type: string
                 example: Command API v1
-            x-docs-overrides: *id063
+            x-docs-overrides: *id064
         created_at:
           description: The time at which the release was created.
           type: string
@@ -53794,7 +53974,7 @@ components:
           type: string
           readOnly: true
           example: https://app.asana.com/1/12345/dev/release/987654
-      x-docs-overrides: *id063
+      x-docs-overrides: *id064
     CommandReleaseCreateRequest:
       type: object
       properties:
@@ -53985,7 +54165,7 @@ components:
           type: boolean
           readOnly: true
           example: false
-      x-docs-overrides: *id064
+      x-docs-overrides: *id065
     CommandTeamspaceResponse:
       description: >-
         A generic Asana Resource, containing a globally unique identifier.A generic
@@ -54233,8 +54413,8 @@ components:
                   The color of the label. Defaults to `none`.
                 type: string
                 example: blue
-            x-docs-overrides: *id065
-      x-docs-overrides: *id064
+            x-docs-overrides: *id066
+      x-docs-overrides: *id065
     CommandTeamspaceCreateRequest:
       type: object
       properties:
@@ -54358,7 +54538,7 @@ components:
           readOnly: true
           nullable: true
           example: CODE-42
-      x-docs-overrides: *id066
+      x-docs-overrides: *id063
     CommandTicketResponse:
       description: >-
         A generic Asana Resource, containing a globally unique identifier.A generic
@@ -54478,7 +54658,7 @@ components:
               type: boolean
               readOnly: true
               example: false
-          x-docs-overrides: *id064
+          x-docs-overrides: *id065
           readOnly: true
           nullable: true
         type:
@@ -54642,7 +54822,7 @@ components:
                   The color of the label. Defaults to `none`.
                 type: string
                 example: blue
-            x-docs-overrides: *id065
+            x-docs-overrides: *id066
         releases:
           description: The releases the ticket belongs to.
           type: array
@@ -54672,7 +54852,7 @@ components:
                 description: The name of the release.
                 type: string
                 example: Command API v1
-            x-docs-overrides: *id063
+            x-docs-overrides: *id064
         dependencies:
           description: >-
             [Opt In](/docs/inputoutput-options). What this ticket waits on:
@@ -54719,7 +54899,7 @@ components:
                     readOnly: true
                     nullable: true
                     example: CODE-42
-                x-docs-overrides: *id066
+                x-docs-overrides: *id063
               - description: >-
                   A generic Asana Resource, containing a globally unique identifier.A
                   generic Asana Resource, containing a globally unique identifier.
@@ -54850,7 +55030,7 @@ components:
                     readOnly: true
                     nullable: true
                     example: CODE-42
-                x-docs-overrides: *id066
+                x-docs-overrides: *id063
               - description: >-
                   A generic Asana Resource, containing a globally unique identifier.A
                   generic Asana Resource, containing a globally unique identifier.
@@ -55235,7 +55415,7 @@ components:
           readOnly: true
           nullable: true
           example: '2026-11-13'
-      x-docs-overrides: *id066
+      x-docs-overrides: *id063
     CommandTicketCreateRequest:
       type: object
       required:
@@ -55574,7 +55754,7 @@ components:
               readOnly: true
               nullable: true
               example: CODE-42
-          x-docs-overrides: *id066
+          x-docs-overrides: *id063
           readOnly: true
           nullable: true
         assignee:
@@ -55880,6 +56060,24 @@ components:
       properties:
         data:
           $ref: '#/components/schemas/CommandLabelCompact'
+    CommandMembershipCompactArray:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CommandMembershipCompact'
+        next_page:
+          $ref: '#/components/schemas/NextPage'
+    CommandMembershipCompactData:
+      type: object
+      required:
+        - data
+      properties:
+        data:
+          $ref: '#/components/schemas/CommandMembershipCompact'
     CommandReleaseResponseArray:
       type: object
       required:
@@ -58424,6 +58622,365 @@ paths:
           $ref: '#/components/responses/NotFound'
         500:
           $ref: '#/components/responses/InternalServerError'
+  /command/memberships:
+    get:
+      summary: Get memberships on a Command object
+      description: |-
+        <b>Required scope: </b><code>command_tickets:read</code>
+
+        <b>Required scope: </b><code>command_releases:read</code>
+
+        <b>Required scope: </b><code>command_teamspaces:read</code>
+
+        Returns compact records for direct memberships on a Command teamspace, release or ticket. People who only have access through a teamspace or release are not listed. Requires the read scope for `parent`'s type.
+      tags:
+        - Command Memberships
+      operationId: getCommandMemberships
+      parameters:
+        - name: parent
+          in: query
+          required: true
+          description: >-
+            The gid of the Command teamspace, release or ticket to list direct
+            memberships for.
+          schema:
+            type: string
+          example: '12345'
+        - name: member
+          in: query
+          required: false
+          description: >-
+            The gid of a user or team. When provided, only that member's direct
+            membership on `parent` is returned.
+          schema:
+            type: string
+          example: '67890'
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/offset'
+        - name: opt_fields
+          in: query
+          description: This endpoint returns a resource which excludes some properties
+            by default. To include those optional properties, set this query parameter
+            to a comma-separated list of the properties you wish to include. Properties
+            can include nested fields. To learn more, see the [input/output options
+            guide](/docs/inputoutput-options#selecting-nested-fields).
+          required: false
+          example:
+            - access_level
+            - member
+            - member.name
+            - offset
+            - parent
+            - path
+            - resource_subtype
+            - uri
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - access_level
+                - member
+                - member.name
+                - offset
+                - parent
+                - path
+                - resource_subtype
+                - uri
+          style: form
+          explode: false
+      responses:
+        200:
+          $ref: '#/components/responses/CommandMembershipCompactArray'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - oauth2:
+            - command_teamspaces:read
+        - oauth2:
+            - command_releases:read
+        - oauth2:
+            - command_tickets:read
+    post:
+      summary: Add a member to a Command object
+      description: |-
+        <b>Required scope: </b><code>command_tickets:write</code>
+
+        <b>Required scope: </b><code>command_releases:write</code>
+
+        <b>Required scope: </b><code>command_teamspaces:write</code>
+
+        Adds a user or team as a direct member of a Command teamspace, release or ticket. Tickets accept users only; each is stored as a viewer, also becomes a follower, and is returned with `access_level: null`. To add several members, send one request per member, for example through `POST /batch`. Requires sharing permission on `parent` and the write scope for `parent`'s type.
+      tags:
+        - Command Memberships
+      operationId: createCommandMembership
+      parameters:
+        - name: opt_fields
+          in: query
+          description: This endpoint returns a resource which excludes some properties
+            by default. To include those optional properties, set this query parameter
+            to a comma-separated list of the properties you wish to include. Properties
+            can include nested fields. To learn more, see the [input/output options
+            guide](/docs/inputoutput-options#selecting-nested-fields).
+          required: false
+          example:
+            - access_level
+            - member
+            - member.name
+            - parent
+            - resource_subtype
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - access_level
+                - member
+                - member.name
+                - parent
+                - resource_subtype
+          style: form
+          explode: false
+      requestBody:
+        description: The parent and the member to add.
+        required: true
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required:
+                    - parent
+                    - member
+                  properties:
+                    parent:
+                      type: string
+                      description: >-
+                        The gid of the Command teamspace, release or ticket to add
+                        the member to.
+                      example: '12345'
+                    member:
+                      type: string
+                      description: The gid of the user or team to add.
+                      example: '67890'
+                    access_level:
+                      type: string
+                      description: >-
+                        The member's access level. Defaults to the parent's
+                        default access level, or your own level if that is lower.
+                        Not accepted for a ticket parent.
+                      enum:
+                        - admin
+                        - editor
+                        - commenter
+                        - viewer
+      responses:
+        201:
+          $ref: '#/components/responses/CommandMembershipCompactData'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - oauth2:
+            - command_teamspaces:write
+        - oauth2:
+            - command_releases:write
+        - oauth2:
+            - command_tickets:write
+  /command/memberships/{membership_gid}:
+    parameters:
+      - $ref: '#/components/parameters/membership_path_gid'
+    get:
+      summary: Get a Command membership
+      description: |-
+        <b>Required scope: </b><code>command_tickets:read</code>
+
+        <b>Required scope: </b><code>command_releases:read</code>
+
+        <b>Required scope: </b><code>command_teamspaces:read</code>
+
+        Returns the record for a single direct membership on a Command teamspace, release or ticket. The gid of anything that isn't such a membership returns 404. Requires the read scope for the membership parent's type.
+      tags:
+        - Command Memberships
+      operationId: getCommandMembership
+      parameters:
+        - name: opt_fields
+          in: query
+          description: This endpoint returns a resource which excludes some properties
+            by default. To include those optional properties, set this query parameter
+            to a comma-separated list of the properties you wish to include. Properties
+            can include nested fields. To learn more, see the [input/output options
+            guide](/docs/inputoutput-options#selecting-nested-fields).
+          required: false
+          example:
+            - access_level
+            - member
+            - member.name
+            - parent
+            - resource_subtype
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - access_level
+                - member
+                - member.name
+                - parent
+                - resource_subtype
+          style: form
+          explode: false
+      responses:
+        200:
+          $ref: '#/components/responses/CommandMembershipCompactData'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - oauth2:
+            - command_teamspaces:read
+        - oauth2:
+            - command_releases:read
+        - oauth2:
+            - command_tickets:read
+    put:
+      summary: Update a Command membership
+      description: |-
+        <b>Required scope: </b><code>command_tickets:write</code>
+
+        <b>Required scope: </b><code>command_releases:write</code>
+
+        <b>Required scope: </b><code>command_teamspaces:write</code>
+
+        Changes the access level of a direct membership on a Command teamspace, release or ticket. The gid of anything that isn't such a membership returns 404. Teamspace and release memberships accept `admin`, `editor`, `commenter` or `viewer`. Ticket memberships return `invalid_access_level`. A change that would leave the parent without an admin returns 403 `last_admin_required`. Requires sharing permission on the parent, permission to edit the membership's access level, and the write scope for the parent's type.
+      tags:
+        - Command Memberships
+      operationId: updateCommandMembership
+      parameters:
+        - name: opt_fields
+          in: query
+          description: This endpoint returns a resource which excludes some properties
+            by default. To include those optional properties, set this query parameter
+            to a comma-separated list of the properties you wish to include. Properties
+            can include nested fields. To learn more, see the [input/output options
+            guide](/docs/inputoutput-options#selecting-nested-fields).
+          required: false
+          example:
+            - access_level
+            - member
+            - member.name
+            - parent
+            - resource_subtype
+          schema:
+            type: array
+            items:
+              type: string
+              enum:
+                - access_level
+                - member
+                - member.name
+                - parent
+                - resource_subtype
+          style: form
+          explode: false
+      requestBody:
+        description: The new access level.
+        required: true
+        content:
+          application/json; charset=UTF-8:
+            schema:
+              type: object
+              properties:
+                data:
+                  type: object
+                  required:
+                    - access_level
+                  properties:
+                    access_level:
+                      type: string
+                      description: The new access level for the member.
+                      enum:
+                        - admin
+                        - editor
+                        - commenter
+                        - viewer
+      responses:
+        200:
+          $ref: '#/components/responses/CommandMembershipCompactData'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - oauth2:
+            - command_teamspaces:write
+        - oauth2:
+            - command_releases:write
+        - oauth2:
+            - command_tickets:write
+    delete:
+      summary: Delete a Command membership
+      description: |-
+        <b>Required scope: </b><code>command_tickets:write</code>
+
+        <b>Required scope: </b><code>command_releases:write</code>
+
+        <b>Required scope: </b><code>command_teamspaces:write</code>
+
+        Removes a member from a Command teamspace, release or ticket. Removing a ticket member also removes them as a follower. The gid of anything that isn't such a membership returns 404. Removing the last admin returns 403 `last_admin_required`. Requires sharing permission on the parent and the write scope for the parent's type. Returns an empty data record.
+      tags:
+        - Command Memberships
+      operationId: deleteCommandMembership
+      responses:
+        200:
+          $ref: '#/components/responses/EmptyResponseData'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+      security:
+        - oauth2:
+            - command_teamspaces:write
+        - oauth2:
+            - command_releases:write
+        - oauth2:
+            - command_tickets:write
   /command/releases:
     get:
       summary: Get releases in a workspace
