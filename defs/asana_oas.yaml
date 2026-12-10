@@ -12932,6 +12932,14 @@ components:
               readOnly: true
               nullable: true
               example: '2012-02-22T02:06:58.147Z'
+            due_on:
+              description: >-
+                The day the ticket is due, or `null` when it has no due date.
+              type: string
+              format: date
+              readOnly: true
+              nullable: true
+              example: '2026-11-13'
             assignee:
               allOf:
                 - $ref: '#/components/schemas/UserCompact'
@@ -13128,6 +13136,12 @@ components:
             unplanned, or to its not started stage otherwise.
           type: string
           example: '12345'
+        due_on:
+          description: The day the ticket is due, in `YYYY-MM-DD` format.
+          type: string
+          format: date
+          nullable: true
+          example: '2026-11-13'
         assignee:
           description: >-
             The user to assign the ticket to. This can either be the string "me",
@@ -13206,6 +13220,15 @@ components:
           description: The gid of one of the ticket's teamspace work stages.
           type: string
           example: '12345'
+        due_on:
+          description: >-
+            The day the ticket is due, in `YYYY-MM-DD` format. `null` clears it.
+            Setting it clears any due time, and clears the start date when it
+            isn't before the new due date.
+          type: string
+          format: date
+          nullable: true
+          example: '2026-11-13'
         assignee:
           description: >-
             The user to assign the ticket to. This can either be the string "me",
@@ -18148,6 +18171,7 @@ paths:
             - dependencies
             - dependents
             - description
+            - due_on
             - html_description
             - is_completed
             - labels
@@ -18207,6 +18231,7 @@ paths:
                 - dependencies
                 - dependents
                 - description
+                - due_on
                 - html_description
                 - is_completed
                 - labels
@@ -19750,6 +19775,7 @@ paths:
             - dependencies
             - dependents
             - description
+            - due_on
             - html_description
             - is_completed
             - labels
@@ -19809,6 +19835,7 @@ paths:
                 - dependencies
                 - dependents
                 - description
+                - due_on
                 - html_description
                 - is_completed
                 - labels
@@ -19915,6 +19942,7 @@ paths:
             - dependencies
             - dependents
             - description
+            - due_on
             - html_description
             - is_completed
             - labels
@@ -19971,6 +19999,7 @@ paths:
                 - dependencies
                 - dependents
                 - description
+                - due_on
                 - html_description
                 - is_completed
                 - labels
@@ -20082,6 +20111,7 @@ paths:
             - dependencies
             - dependents
             - description
+            - due_on
             - html_description
             - is_completed
             - labels
@@ -20138,6 +20168,7 @@ paths:
                 - dependencies
                 - dependents
                 - description
+                - due_on
                 - html_description
                 - is_completed
                 - labels
@@ -20234,6 +20265,7 @@ paths:
             - dependencies
             - dependents
             - description
+            - due_on
             - html_description
             - is_completed
             - labels
@@ -20290,6 +20322,7 @@ paths:
                 - dependencies
                 - dependents
                 - description
+                - due_on
                 - html_description
                 - is_completed
                 - labels
@@ -20434,6 +20467,7 @@ paths:
             - dependencies
             - dependents
             - description
+            - due_on
             - html_description
             - is_completed
             - labels
@@ -20490,6 +20524,7 @@ paths:
                 - dependencies
                 - dependents
                 - description
+                - due_on
                 - html_description
                 - is_completed
                 - labels
@@ -20601,6 +20636,7 @@ paths:
             - dependencies
             - dependents
             - description
+            - due_on
             - html_description
             - is_completed
             - labels
@@ -20657,6 +20693,7 @@ paths:
                 - dependencies
                 - dependents
                 - description
+                - due_on
                 - html_description
                 - is_completed
                 - labels
