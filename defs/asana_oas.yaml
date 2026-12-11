@@ -3796,7 +3796,20 @@ components:
               nullable: true
     DependencyTypeRequest:
       type: object
-      properties: {}
+      properties:
+        dependency_type:
+          type: string
+          enum:
+            - finish_to_start
+            - finish_to_finish
+            - start_to_start
+            - start_to_finish
+          default: finish_to_start
+          example: start_to_start
+          description: >-
+            The type to use for new dependencies created by this request. Existing
+            dependencies
+            keep their type, even when a different type is supplied.
     EffectiveTaskMembership:
       description: >-
         A task's project membership, indicating whether the membership is direct
@@ -4865,6 +4878,15 @@ components:
         - $ref: '#/components/schemas/CustomTypeMembershipCompact'
         - $ref: '#/components/schemas/TableMembershipCompact'
         - $ref: '#/components/schemas/RecordMembershipCompact'
+    DependencyType:
+      description: The type of the dependency between two tasks.
+      type: string
+      enum:
+        - finish_to_start
+        - finish_to_finish
+        - start_to_start
+        - start_to_finish
+      example: finish_to_start
     ModifyDependenciesRequest:
       type: object
       properties:
@@ -9324,6 +9346,23 @@ components:
           description: The number of completed milestones in a project.
           type: integer
           example: 3
+    TaskDependencyCompact:
+      allOf:
+        - $ref: '#/components/schemas/TaskCompact'
+        - type: object
+          description: >-
+            Every task that acts as a dependency or a dependent has a specific dependency
+            type.
+          properties:
+            dependency_type:
+              $ref: '#/components/schemas/DependencyType'
+    TaskDependencyResponse:
+      allOf:
+        - $ref: '#/components/schemas/TaskResponse'
+        - type: object
+          properties:
+            dependency_type:
+              $ref: '#/components/schemas/DependencyType'
     TaskDuplicateRequest:
       type: object
       properties:
@@ -64918,6 +64957,7 @@ paths:
             - custom_type_status_option
             - custom_type_status_option.name
             - dependencies
+            - dependency_type
             - dependents
             - due_at
             - due_on
@@ -65040,6 +65080,7 @@ paths:
                 - custom_type_status_option
                 - custom_type_status_option.name
                 - dependencies
+                - dependency_type
                 - dependents
                 - due_at
                 - due_on
@@ -65102,9 +65143,7 @@ paths:
                   data:
                     type: array
                     items:
-                      $ref: '#/components/schemas/TaskCompact'
-                    x-public-items:
-                      $ref: '#/components/schemas/TaskCompact'
+                      $ref: '#/components/schemas/TaskDependencyCompact'
                   next_page:
                     $ref: '#/components/schemas/NextPage'
         400:
@@ -65658,6 +65697,7 @@ paths:
             - custom_type_status_option
             - custom_type_status_option.name
             - dependencies
+            - dependency_type
             - dependents
             - due_at
             - due_on
@@ -65780,6 +65820,7 @@ paths:
                 - custom_type_status_option
                 - custom_type_status_option.name
                 - dependencies
+                - dependency_type
                 - dependents
                 - due_at
                 - due_on
@@ -65843,9 +65884,7 @@ paths:
                   data:
                     type: array
                     items:
-                      $ref: '#/components/schemas/TaskCompact'
-                    x-public-items:
-                      $ref: '#/components/schemas/TaskCompact'
+                      $ref: '#/components/schemas/TaskDependencyCompact'
                   next_page:
                     $ref: '#/components/schemas/NextPage'
         400:
