@@ -492,9 +492,26 @@ tags:
 
       The `input_restrictions` field on the custom field definition specifies which
       object types are allowed as values. Possible values include: `task`, `project`,
-      `portfolio`, `goal`, `team`, and `record`. `input_restrictions` cannot be an
-      empty
+      `portfolio`, `goal`, `team`, `record`, and `note`. `input_restrictions` cannot
+      be an empty
       array, it must have at least one object type.
+
+
+      Fields configured in Asana can also return product-specific source names such
+      as
+      `contact`, `release`, and `page`. When reference-source interoperability is
+      enabled,
+      configuration writes ignore these names and preserve every saved product-specific
+      source, including sources omitted from the request. The API can add or remove
+      generic sources without changing the saved product-specific sources.
+
+
+      An update containing only product-specific source names leaves the configuration
+      unchanged. Creation still requires a supported generic source. Unrecognized
+      names
+      remain invalid. With interoperability disabled, the original input validation
+      applies.
+      Generic Records writes use `recorditem`; reads return `record`.
 
 
       #### Querying an organization for its custom fields
@@ -3159,6 +3176,19 @@ components:
                       This array of strings reflects the allowed types of objects
                       that can be written
                       to a `reference` custom field value.
+                      Existing fields configured in Asana can also return product-specific
+                      source names,
+                      such as `contact`, `release`, or `page`. When reference-source
+                      interoperability is
+                      enabled, configuration writes ignore these names and preserve
+                      all saved product-specific
+                      sources, even when omitted. Updates containing only product-specific
+                      names leave the
+                      configuration unchanged; creation still requires a supported
+                      generic source.
+                      With interoperability disabled, the API uses its original input
+                      validation.
+                      Generic Records writes use `recorditem`; reads return `record`.
                     type: string
                     enum:
                       - task
@@ -3167,6 +3197,16 @@ components:
                       - goal
                       - team
                       - record
+                      - note
+                      - customrecordtype
+                      - commandticket
+                      - serviceticket
+                      - contact
+                      - release
+                      - article
+                      - page
+                      - meeting
+                      - artifact
                   example:
                     - task
                 is_formula_field:
@@ -5380,6 +5420,18 @@ components:
               This array of strings reflects the allowed types of objects that can
               be written
               to a `reference` custom field value.
+              Existing fields configured in Asana can also return product-specific
+              source names,
+              such as `contact`, `release`, or `page`. When reference-source interoperability
+              is
+              enabled, configuration writes ignore these names and preserve all saved
+              product-specific
+              sources, even when omitted. Updates containing only product-specific
+              names leave the
+              configuration unchanged; creation still requires a supported generic
+              source.
+              With interoperability disabled, the API uses its original input validation.
+              Generic Records writes use `recorditem`; reads return `record`.
             type: string
             enum:
               - task
@@ -5388,6 +5440,16 @@ components:
               - goal
               - team
               - record
+              - note
+              - customrecordtype
+              - commandticket
+              - serviceticket
+              - contact
+              - release
+              - article
+              - page
+              - meeting
+              - artifact
           example:
             - task
         is_formula_field:
@@ -6012,6 +6074,18 @@ components:
               This array of strings reflects the allowed types of objects that can
               be written
               to a `reference` custom field value.
+              Existing fields configured in Asana can also return product-specific
+              source names,
+              such as `contact`, `release`, or `page`. When reference-source interoperability
+              is
+              enabled, configuration writes ignore these names and preserve all saved
+              product-specific
+              sources, even when omitted. Updates containing only product-specific
+              names leave the
+              configuration unchanged; creation still requires a supported generic
+              source.
+              With interoperability disabled, the API uses its original input validation.
+              Generic Records writes use `recorditem`; reads return `record`.
             type: string
             enum:
               - task
@@ -6020,6 +6094,16 @@ components:
               - goal
               - team
               - record
+              - note
+              - customrecordtype
+              - commandticket
+              - serviceticket
+              - contact
+              - release
+              - article
+              - page
+              - meeting
+              - artifact
           example:
             - task
         is_formula_field:
@@ -6424,6 +6508,18 @@ components:
               This array of strings reflects the allowed types of objects that can
               be written
               to a `reference` custom field value.
+              Existing fields configured in Asana can also return product-specific
+              source names,
+              such as `contact`, `release`, or `page`. When reference-source interoperability
+              is
+              enabled, configuration writes ignore these names and preserve all saved
+              product-specific
+              sources, even when omitted. Updates containing only product-specific
+              names leave the
+              configuration unchanged; creation still requires a supported generic
+              source.
+              With interoperability disabled, the API uses its original input validation.
+              Generic Records writes use `recorditem`; reads return `record`.
             type: string
             enum:
               - task
@@ -6432,6 +6528,16 @@ components:
               - goal
               - team
               - record
+              - note
+              - customrecordtype
+              - commandticket
+              - serviceticket
+              - contact
+              - release
+              - article
+              - page
+              - meeting
+              - artifact
           example:
             - task
         is_formula_field:
@@ -7098,6 +7204,18 @@ components:
               This array of strings reflects the allowed types of objects that can
               be written
               to a `reference` custom field value.
+              Existing fields configured in Asana can also return product-specific
+              source names,
+              such as `contact`, `release`, or `page`. When reference-source interoperability
+              is
+              enabled, configuration writes ignore these names and preserve all saved
+              product-specific
+              sources, even when omitted. Updates containing only product-specific
+              names leave the
+              configuration unchanged; creation still requires a supported generic
+              source.
+              With interoperability disabled, the API uses its original input validation.
+              Generic Records writes use `recorditem`; reads return `record`.
             type: string
             enum:
               - task
@@ -7106,6 +7224,16 @@ components:
               - goal
               - team
               - record
+              - note
+              - customrecordtype
+              - commandticket
+              - serviceticket
+              - contact
+              - release
+              - article
+              - page
+              - meeting
+              - artifact
           example:
             - task
         is_formula_field:
@@ -7786,6 +7914,18 @@ components:
               This array of strings reflects the allowed types of objects that can
               be written
               to a `reference` custom field value.
+              Existing fields configured in Asana can also return product-specific
+              source names,
+              such as `contact`, `release`, or `page`. When reference-source interoperability
+              is
+              enabled, configuration writes ignore these names and preserve all saved
+              product-specific
+              sources, even when omitted. Updates containing only product-specific
+              names leave the
+              configuration unchanged; creation still requires a supported generic
+              source.
+              With interoperability disabled, the API uses its original input validation.
+              Generic Records writes use `recorditem`; reads return `record`.
             type: string
             enum:
               - task
@@ -7794,6 +7934,16 @@ components:
               - goal
               - team
               - record
+              - note
+              - customrecordtype
+              - commandticket
+              - serviceticket
+              - contact
+              - release
+              - article
+              - page
+              - meeting
+              - artifact
           example:
             - task
         is_formula_field:
@@ -8761,6 +8911,19 @@ components:
                   This array of strings reflects the allowed types of objects that
                   can be written
                   to a `reference` custom field value.
+                  Existing fields configured in Asana can also return product-specific
+                  source names,
+                  such as `contact`, `release`, or `page`. When reference-source interoperability
+                  is
+                  enabled, configuration writes ignore these names and preserve all
+                  saved product-specific
+                  sources, even when omitted. Updates containing only product-specific
+                  names leave the
+                  configuration unchanged; creation still requires a supported generic
+                  source.
+                  With interoperability disabled, the API uses its original input
+                  validation.
+                  Generic Records writes use `recorditem`; reads return `record`.
                 type: string
                 enum:
                   - task
@@ -8769,6 +8932,16 @@ components:
                   - goal
                   - team
                   - record
+                  - note
+                  - customrecordtype
+                  - commandticket
+                  - serviceticket
+                  - contact
+                  - release
+                  - article
+                  - page
+                  - meeting
+                  - artifact
               example:
                 - task
             is_formula_field:
@@ -11716,6 +11889,19 @@ components:
                     This array of strings reflects the allowed types of objects that
                     can be written
                     to a `reference` custom field value.
+                    Existing fields configured in Asana can also return product-specific
+                    source names,
+                    such as `contact`, `release`, or `page`. When reference-source
+                    interoperability is
+                    enabled, configuration writes ignore these names and preserve
+                    all saved product-specific
+                    sources, even when omitted. Updates containing only product-specific
+                    names leave the
+                    configuration unchanged; creation still requires a supported generic
+                    source.
+                    With interoperability disabled, the API uses its original input
+                    validation.
+                    Generic Records writes use `recorditem`; reads return `record`.
                   type: string
                   enum:
                     - task
@@ -11724,6 +11910,16 @@ components:
                     - goal
                     - team
                     - record
+                    - note
+                    - customrecordtype
+                    - commandticket
+                    - serviceticket
+                    - contact
+                    - release
+                    - article
+                    - page
+                    - meeting
+                    - artifact
                 example:
                   - task
               is_formula_field:
@@ -12303,6 +12499,19 @@ components:
                         This array of strings reflects the allowed types of objects
                         that can be written
                         to a `reference` custom field value.
+                        Existing fields configured in Asana can also return product-specific
+                        source names,
+                        such as `contact`, `release`, or `page`. When reference-source
+                        interoperability is
+                        enabled, configuration writes ignore these names and preserve
+                        all saved product-specific
+                        sources, even when omitted. Updates containing only product-specific
+                        names leave the
+                        configuration unchanged; creation still requires a supported
+                        generic source.
+                        With interoperability disabled, the API uses its original
+                        input validation.
+                        Generic Records writes use `recorditem`; reads return `record`.
                       type: string
                       enum:
                         - task
@@ -12311,6 +12520,16 @@ components:
                         - goal
                         - team
                         - record
+                        - note
+                        - customrecordtype
+                        - commandticket
+                        - serviceticket
+                        - contact
+                        - release
+                        - article
+                        - page
+                        - meeting
+                        - artifact
                     example:
                       - task
                   is_formula_field:
@@ -15217,6 +15436,19 @@ components:
                       This array of strings reflects the allowed types of objects
                       that can be written
                       to a `reference` custom field value.
+                      Existing fields configured in Asana can also return product-specific
+                      source names,
+                      such as `contact`, `release`, or `page`. When reference-source
+                      interoperability is
+                      enabled, configuration writes ignore these names and preserve
+                      all saved product-specific
+                      sources, even when omitted. Updates containing only product-specific
+                      names leave the
+                      configuration unchanged; creation still requires a supported
+                      generic source.
+                      With interoperability disabled, the API uses its original input
+                      validation.
+                      Generic Records writes use `recorditem`; reads return `record`.
                     type: string
                     enum:
                       - task
@@ -15225,6 +15457,16 @@ components:
                       - goal
                       - team
                       - record
+                      - note
+                      - customrecordtype
+                      - commandticket
+                      - serviceticket
+                      - contact
+                      - release
+                      - article
+                      - page
+                      - meeting
+                      - artifact
                   example:
                     - task
                 is_formula_field:
@@ -18265,6 +18507,19 @@ components:
                         This array of strings reflects the allowed types of objects
                         that can be written
                         to a `reference` custom field value.
+                        Existing fields configured in Asana can also return product-specific
+                        source names,
+                        such as `contact`, `release`, or `page`. When reference-source
+                        interoperability is
+                        enabled, configuration writes ignore these names and preserve
+                        all saved product-specific
+                        sources, even when omitted. Updates containing only product-specific
+                        names leave the
+                        configuration unchanged; creation still requires a supported
+                        generic source.
+                        With interoperability disabled, the API uses its original
+                        input validation.
+                        Generic Records writes use `recorditem`; reads return `record`.
                       type: string
                       enum:
                         - task
@@ -18273,6 +18528,16 @@ components:
                         - goal
                         - team
                         - record
+                        - note
+                        - customrecordtype
+                        - commandticket
+                        - serviceticket
+                        - contact
+                        - release
+                        - article
+                        - page
+                        - meeting
+                        - artifact
                     example:
                       - task
                   is_formula_field:
@@ -19129,6 +19394,19 @@ components:
                     This array of strings reflects the allowed types of objects that
                     can be written
                     to a `reference` custom field value.
+                    Existing fields configured in Asana can also return product-specific
+                    source names,
+                    such as `contact`, `release`, or `page`. When reference-source
+                    interoperability is
+                    enabled, configuration writes ignore these names and preserve
+                    all saved product-specific
+                    sources, even when omitted. Updates containing only product-specific
+                    names leave the
+                    configuration unchanged; creation still requires a supported generic
+                    source.
+                    With interoperability disabled, the API uses its original input
+                    validation.
+                    Generic Records writes use `recorditem`; reads return `record`.
                   type: string
                   enum:
                     - task
@@ -19137,6 +19415,16 @@ components:
                     - goal
                     - team
                     - record
+                    - note
+                    - customrecordtype
+                    - commandticket
+                    - serviceticket
+                    - contact
+                    - release
+                    - article
+                    - page
+                    - meeting
+                    - artifact
                 example:
                   - task
               is_formula_field:
@@ -20355,6 +20643,19 @@ components:
                         This array of strings reflects the allowed types of objects
                         that can be written
                         to a `reference` custom field value.
+                        Existing fields configured in Asana can also return product-specific
+                        source names,
+                        such as `contact`, `release`, or `page`. When reference-source
+                        interoperability is
+                        enabled, configuration writes ignore these names and preserve
+                        all saved product-specific
+                        sources, even when omitted. Updates containing only product-specific
+                        names leave the
+                        configuration unchanged; creation still requires a supported
+                        generic source.
+                        With interoperability disabled, the API uses its original
+                        input validation.
+                        Generic Records writes use `recorditem`; reads return `record`.
                       type: string
                       enum:
                         - task
@@ -20363,6 +20664,16 @@ components:
                         - goal
                         - team
                         - record
+                        - note
+                        - customrecordtype
+                        - commandticket
+                        - serviceticket
+                        - contact
+                        - release
+                        - article
+                        - page
+                        - meeting
+                        - artifact
                     example:
                       - task
                   is_formula_field:
@@ -21665,6 +21976,19 @@ components:
                   This array of strings reflects the allowed types of objects that
                   can be written
                   to a `reference` custom field value.
+                  Existing fields configured in Asana can also return product-specific
+                  source names,
+                  such as `contact`, `release`, or `page`. When reference-source interoperability
+                  is
+                  enabled, configuration writes ignore these names and preserve all
+                  saved product-specific
+                  sources, even when omitted. Updates containing only product-specific
+                  names leave the
+                  configuration unchanged; creation still requires a supported generic
+                  source.
+                  With interoperability disabled, the API uses its original input
+                  validation.
+                  Generic Records writes use `recorditem`; reads return `record`.
                 type: string
                 enum:
                   - task
@@ -21673,6 +21997,16 @@ components:
                   - goal
                   - team
                   - record
+                  - note
+                  - customrecordtype
+                  - commandticket
+                  - serviceticket
+                  - contact
+                  - release
+                  - article
+                  - page
+                  - meeting
+                  - artifact
               example:
                 - task
             is_formula_field:
@@ -22140,6 +22474,19 @@ components:
                   This array of strings reflects the allowed types of objects that
                   can be written
                   to a `reference` custom field value.
+                  Existing fields configured in Asana can also return product-specific
+                  source names,
+                  such as `contact`, `release`, or `page`. When reference-source interoperability
+                  is
+                  enabled, configuration writes ignore these names and preserve all
+                  saved product-specific
+                  sources, even when omitted. Updates containing only product-specific
+                  names leave the
+                  configuration unchanged; creation still requires a supported generic
+                  source.
+                  With interoperability disabled, the API uses its original input
+                  validation.
+                  Generic Records writes use `recorditem`; reads return `record`.
                 type: string
                 enum:
                   - task
@@ -22148,6 +22495,16 @@ components:
                   - goal
                   - team
                   - record
+                  - note
+                  - customrecordtype
+                  - commandticket
+                  - serviceticket
+                  - contact
+                  - release
+                  - article
+                  - page
+                  - meeting
+                  - artifact
               example:
                 - task
             is_formula_field:
@@ -22615,6 +22972,19 @@ components:
                   This array of strings reflects the allowed types of objects that
                   can be written
                   to a `reference` custom field value.
+                  Existing fields configured in Asana can also return product-specific
+                  source names,
+                  such as `contact`, `release`, or `page`. When reference-source interoperability
+                  is
+                  enabled, configuration writes ignore these names and preserve all
+                  saved product-specific
+                  sources, even when omitted. Updates containing only product-specific
+                  names leave the
+                  configuration unchanged; creation still requires a supported generic
+                  source.
+                  With interoperability disabled, the API uses its original input
+                  validation.
+                  Generic Records writes use `recorditem`; reads return `record`.
                 type: string
                 enum:
                   - task
@@ -22623,6 +22993,16 @@ components:
                   - goal
                   - team
                   - record
+                  - note
+                  - customrecordtype
+                  - commandticket
+                  - serviceticket
+                  - contact
+                  - release
+                  - article
+                  - page
+                  - meeting
+                  - artifact
               example:
                 - task
             is_formula_field:
@@ -24960,6 +25340,19 @@ components:
                         This array of strings reflects the allowed types of objects
                         that can be written
                         to a `reference` custom field value.
+                        Existing fields configured in Asana can also return product-specific
+                        source names,
+                        such as `contact`, `release`, or `page`. When reference-source
+                        interoperability is
+                        enabled, configuration writes ignore these names and preserve
+                        all saved product-specific
+                        sources, even when omitted. Updates containing only product-specific
+                        names leave the
+                        configuration unchanged; creation still requires a supported
+                        generic source.
+                        With interoperability disabled, the API uses its original
+                        input validation.
+                        Generic Records writes use `recorditem`; reads return `record`.
                       type: string
                       enum:
                         - task
@@ -24968,6 +25361,16 @@ components:
                         - goal
                         - team
                         - record
+                        - note
+                        - customrecordtype
+                        - commandticket
+                        - serviceticket
+                        - contact
+                        - release
+                        - article
+                        - page
+                        - meeting
+                        - artifact
                     example:
                       - task
                   is_formula_field:
@@ -26463,6 +26866,19 @@ components:
                         This array of strings reflects the allowed types of objects
                         that can be written
                         to a `reference` custom field value.
+                        Existing fields configured in Asana can also return product-specific
+                        source names,
+                        such as `contact`, `release`, or `page`. When reference-source
+                        interoperability is
+                        enabled, configuration writes ignore these names and preserve
+                        all saved product-specific
+                        sources, even when omitted. Updates containing only product-specific
+                        names leave the
+                        configuration unchanged; creation still requires a supported
+                        generic source.
+                        With interoperability disabled, the API uses its original
+                        input validation.
+                        Generic Records writes use `recorditem`; reads return `record`.
                       type: string
                       enum:
                         - task
@@ -26471,6 +26887,16 @@ components:
                         - goal
                         - team
                         - record
+                        - note
+                        - customrecordtype
+                        - commandticket
+                        - serviceticket
+                        - contact
+                        - release
+                        - article
+                        - page
+                        - meeting
+                        - artifact
                     example:
                       - task
                   is_formula_field:
@@ -27961,6 +28387,19 @@ components:
                         This array of strings reflects the allowed types of objects
                         that can be written
                         to a `reference` custom field value.
+                        Existing fields configured in Asana can also return product-specific
+                        source names,
+                        such as `contact`, `release`, or `page`. When reference-source
+                        interoperability is
+                        enabled, configuration writes ignore these names and preserve
+                        all saved product-specific
+                        sources, even when omitted. Updates containing only product-specific
+                        names leave the
+                        configuration unchanged; creation still requires a supported
+                        generic source.
+                        With interoperability disabled, the API uses its original
+                        input validation.
+                        Generic Records writes use `recorditem`; reads return `record`.
                       type: string
                       enum:
                         - task
@@ -27969,6 +28408,16 @@ components:
                         - goal
                         - team
                         - record
+                        - note
+                        - customrecordtype
+                        - commandticket
+                        - serviceticket
+                        - contact
+                        - release
+                        - article
+                        - page
+                        - meeting
+                        - artifact
                     example:
                       - task
                   is_formula_field:
@@ -28911,6 +29360,19 @@ components:
                     This array of strings reflects the allowed types of objects that
                     can be written
                     to a `reference` custom field value.
+                    Existing fields configured in Asana can also return product-specific
+                    source names,
+                    such as `contact`, `release`, or `page`. When reference-source
+                    interoperability is
+                    enabled, configuration writes ignore these names and preserve
+                    all saved product-specific
+                    sources, even when omitted. Updates containing only product-specific
+                    names leave the
+                    configuration unchanged; creation still requires a supported generic
+                    source.
+                    With interoperability disabled, the API uses its original input
+                    validation.
+                    Generic Records writes use `recorditem`; reads return `record`.
                   type: string
                   enum:
                     - task
@@ -28919,6 +29381,16 @@ components:
                     - goal
                     - team
                     - record
+                    - note
+                    - customrecordtype
+                    - commandticket
+                    - serviceticket
+                    - contact
+                    - release
+                    - article
+                    - page
+                    - meeting
+                    - artifact
                 example:
                   - task
               is_formula_field:
@@ -34095,6 +34567,19 @@ components:
                   This array of strings reflects the allowed types of objects that
                   can be written
                   to a `reference` custom field value.
+                  Existing fields configured in Asana can also return product-specific
+                  source names,
+                  such as `contact`, `release`, or `page`. When reference-source interoperability
+                  is
+                  enabled, configuration writes ignore these names and preserve all
+                  saved product-specific
+                  sources, even when omitted. Updates containing only product-specific
+                  names leave the
+                  configuration unchanged; creation still requires a supported generic
+                  source.
+                  With interoperability disabled, the API uses its original input
+                  validation.
+                  Generic Records writes use `recorditem`; reads return `record`.
                 type: string
                 enum:
                   - task
@@ -34103,6 +34588,16 @@ components:
                   - goal
                   - team
                   - record
+                  - note
+                  - customrecordtype
+                  - commandticket
+                  - serviceticket
+                  - contact
+                  - release
+                  - article
+                  - page
+                  - meeting
+                  - artifact
               example:
                 - task
             is_formula_field:
@@ -35533,6 +36028,19 @@ components:
                     This array of strings reflects the allowed types of objects that
                     can be written
                     to a `reference` custom field value.
+                    Existing fields configured in Asana can also return product-specific
+                    source names,
+                    such as `contact`, `release`, or `page`. When reference-source
+                    interoperability is
+                    enabled, configuration writes ignore these names and preserve
+                    all saved product-specific
+                    sources, even when omitted. Updates containing only product-specific
+                    names leave the
+                    configuration unchanged; creation still requires a supported generic
+                    source.
+                    With interoperability disabled, the API uses its original input
+                    validation.
+                    Generic Records writes use `recorditem`; reads return `record`.
                   type: string
                   enum:
                     - task
@@ -35541,6 +36049,16 @@ components:
                     - goal
                     - team
                     - record
+                    - note
+                    - customrecordtype
+                    - commandticket
+                    - serviceticket
+                    - contact
+                    - release
+                    - article
+                    - page
+                    - meeting
+                    - artifact
                 example:
                   - task
               is_formula_field:
@@ -36586,6 +37104,19 @@ components:
                   This array of strings reflects the allowed types of objects that
                   can be written
                   to a `reference` custom field value.
+                  Existing fields configured in Asana can also return product-specific
+                  source names,
+                  such as `contact`, `release`, or `page`. When reference-source interoperability
+                  is
+                  enabled, configuration writes ignore these names and preserve all
+                  saved product-specific
+                  sources, even when omitted. Updates containing only product-specific
+                  names leave the
+                  configuration unchanged; creation still requires a supported generic
+                  source.
+                  With interoperability disabled, the API uses its original input
+                  validation.
+                  Generic Records writes use `recorditem`; reads return `record`.
                 type: string
                 enum:
                   - task
@@ -36594,6 +37125,16 @@ components:
                   - goal
                   - team
                   - record
+                  - note
+                  - customrecordtype
+                  - commandticket
+                  - serviceticket
+                  - contact
+                  - release
+                  - article
+                  - page
+                  - meeting
+                  - artifact
               example:
                 - task
             is_formula_field:
@@ -37133,6 +37674,19 @@ components:
                         This array of strings reflects the allowed types of objects
                         that can be written
                         to a `reference` custom field value.
+                        Existing fields configured in Asana can also return product-specific
+                        source names,
+                        such as `contact`, `release`, or `page`. When reference-source
+                        interoperability is
+                        enabled, configuration writes ignore these names and preserve
+                        all saved product-specific
+                        sources, even when omitted. Updates containing only product-specific
+                        names leave the
+                        configuration unchanged; creation still requires a supported
+                        generic source.
+                        With interoperability disabled, the API uses its original
+                        input validation.
+                        Generic Records writes use `recorditem`; reads return `record`.
                       type: string
                       enum:
                         - task
@@ -37141,6 +37695,16 @@ components:
                         - goal
                         - team
                         - record
+                        - note
+                        - customrecordtype
+                        - commandticket
+                        - serviceticket
+                        - contact
+                        - release
+                        - article
+                        - page
+                        - meeting
+                        - artifact
                     example:
                       - task
                   is_formula_field:
@@ -39096,6 +39660,19 @@ components:
                     This array of strings reflects the allowed types of objects that
                     can be written
                     to a `reference` custom field value.
+                    Existing fields configured in Asana can also return product-specific
+                    source names,
+                    such as `contact`, `release`, or `page`. When reference-source
+                    interoperability is
+                    enabled, configuration writes ignore these names and preserve
+                    all saved product-specific
+                    sources, even when omitted. Updates containing only product-specific
+                    names leave the
+                    configuration unchanged; creation still requires a supported generic
+                    source.
+                    With interoperability disabled, the API uses its original input
+                    validation.
+                    Generic Records writes use `recorditem`; reads return `record`.
                   type: string
                   enum:
                     - task
@@ -39104,6 +39681,16 @@ components:
                     - goal
                     - team
                     - record
+                    - note
+                    - customrecordtype
+                    - commandticket
+                    - serviceticket
+                    - contact
+                    - release
+                    - article
+                    - page
+                    - meeting
+                    - artifact
                 example:
                   - task
               is_formula_field:
@@ -39848,6 +40435,20 @@ components:
                             This array of strings reflects the allowed types of objects
                             that can be written
                             to a `reference` custom field value.
+                            Existing fields configured in Asana can also return product-specific
+                            source names,
+                            such as `contact`, `release`, or `page`. When reference-source
+                            interoperability is
+                            enabled, configuration writes ignore these names and preserve
+                            all saved product-specific
+                            sources, even when omitted. Updates containing only product-specific
+                            names leave the
+                            configuration unchanged; creation still requires a supported
+                            generic source.
+                            With interoperability disabled, the API uses its original
+                            input validation.
+                            Generic Records writes use `recorditem`; reads return
+                            `record`.
                           type: string
                           enum:
                             - task
@@ -39856,6 +40457,16 @@ components:
                             - goal
                             - team
                             - record
+                            - note
+                            - customrecordtype
+                            - commandticket
+                            - serviceticket
+                            - contact
+                            - release
+                            - article
+                            - page
+                            - meeting
+                            - artifact
                         example:
                           - task
                       is_formula_field:
@@ -41093,6 +41704,19 @@ components:
                     This array of strings reflects the allowed types of objects that
                     can be written
                     to a `reference` custom field value.
+                    Existing fields configured in Asana can also return product-specific
+                    source names,
+                    such as `contact`, `release`, or `page`. When reference-source
+                    interoperability is
+                    enabled, configuration writes ignore these names and preserve
+                    all saved product-specific
+                    sources, even when omitted. Updates containing only product-specific
+                    names leave the
+                    configuration unchanged; creation still requires a supported generic
+                    source.
+                    With interoperability disabled, the API uses its original input
+                    validation.
+                    Generic Records writes use `recorditem`; reads return `record`.
                   type: string
                   enum:
                     - task
@@ -41101,6 +41725,16 @@ components:
                     - goal
                     - team
                     - record
+                    - note
+                    - customrecordtype
+                    - commandticket
+                    - serviceticket
+                    - contact
+                    - release
+                    - article
+                    - page
+                    - meeting
+                    - artifact
                 example:
                   - task
               is_formula_field:
@@ -45193,6 +45827,19 @@ components:
                     This array of strings reflects the allowed types of objects that
                     can be written
                     to a `reference` custom field value.
+                    Existing fields configured in Asana can also return product-specific
+                    source names,
+                    such as `contact`, `release`, or `page`. When reference-source
+                    interoperability is
+                    enabled, configuration writes ignore these names and preserve
+                    all saved product-specific
+                    sources, even when omitted. Updates containing only product-specific
+                    names leave the
+                    configuration unchanged; creation still requires a supported generic
+                    source.
+                    With interoperability disabled, the API uses its original input
+                    validation.
+                    Generic Records writes use `recorditem`; reads return `record`.
                   type: string
                   enum:
                     - task
@@ -45201,6 +45848,16 @@ components:
                     - goal
                     - team
                     - record
+                    - note
+                    - customrecordtype
+                    - commandticket
+                    - serviceticket
+                    - contact
+                    - release
+                    - article
+                    - page
+                    - meeting
+                    - artifact
                 example:
                   - task
               is_formula_field:
@@ -47189,6 +47846,19 @@ components:
                         This array of strings reflects the allowed types of objects
                         that can be written
                         to a `reference` custom field value.
+                        Existing fields configured in Asana can also return product-specific
+                        source names,
+                        such as `contact`, `release`, or `page`. When reference-source
+                        interoperability is
+                        enabled, configuration writes ignore these names and preserve
+                        all saved product-specific
+                        sources, even when omitted. Updates containing only product-specific
+                        names leave the
+                        configuration unchanged; creation still requires a supported
+                        generic source.
+                        With interoperability disabled, the API uses its original
+                        input validation.
+                        Generic Records writes use `recorditem`; reads return `record`.
                       type: string
                       enum:
                         - task
@@ -47197,6 +47867,16 @@ components:
                         - goal
                         - team
                         - record
+                        - note
+                        - customrecordtype
+                        - commandticket
+                        - serviceticket
+                        - contact
+                        - release
+                        - article
+                        - page
+                        - meeting
+                        - artifact
                     example:
                       - task
                   is_formula_field:
@@ -48586,6 +49266,19 @@ components:
                     This array of strings reflects the allowed types of objects that
                     can be written
                     to a `reference` custom field value.
+                    Existing fields configured in Asana can also return product-specific
+                    source names,
+                    such as `contact`, `release`, or `page`. When reference-source
+                    interoperability is
+                    enabled, configuration writes ignore these names and preserve
+                    all saved product-specific
+                    sources, even when omitted. Updates containing only product-specific
+                    names leave the
+                    configuration unchanged; creation still requires a supported generic
+                    source.
+                    With interoperability disabled, the API uses its original input
+                    validation.
+                    Generic Records writes use `recorditem`; reads return `record`.
                   type: string
                   enum:
                     - task
@@ -48594,6 +49287,16 @@ components:
                     - goal
                     - team
                     - record
+                    - note
+                    - customrecordtype
+                    - commandticket
+                    - serviceticket
+                    - contact
+                    - release
+                    - article
+                    - page
+                    - meeting
+                    - artifact
                 example:
                   - task
               is_formula_field:
@@ -51590,6 +52293,19 @@ components:
                       This array of strings reflects the allowed types of objects
                       that can be written
                       to a `reference` custom field value.
+                      Existing fields configured in Asana can also return product-specific
+                      source names,
+                      such as `contact`, `release`, or `page`. When reference-source
+                      interoperability is
+                      enabled, configuration writes ignore these names and preserve
+                      all saved product-specific
+                      sources, even when omitted. Updates containing only product-specific
+                      names leave the
+                      configuration unchanged; creation still requires a supported
+                      generic source.
+                      With interoperability disabled, the API uses its original input
+                      validation.
+                      Generic Records writes use `recorditem`; reads return `record`.
                     type: string
                     enum:
                       - task
@@ -51598,6 +52314,16 @@ components:
                       - goal
                       - team
                       - record
+                      - note
+                      - customrecordtype
+                      - commandticket
+                      - serviceticket
+                      - contact
+                      - release
+                      - article
+                      - page
+                      - meeting
+                      - artifact
                   example:
                     - task
                 is_formula_field:
