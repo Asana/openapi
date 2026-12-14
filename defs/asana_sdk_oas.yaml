@@ -21788,12 +21788,13 @@ components:
             - members
             - permissions
             - templates
+            - status_templates
             - rules
             - child_projects
             - child_portfolios
           type: string
           example:
-            - description,members,permissions,templates,rules,child_projects,child_portfolios
+            - description,members,permissions,templates,status_templates,rules,child_projects,child_portfolios
     CustomFieldMembershipBase:
       description: >-
         A generic Asana Resource, containing a globally unique identifier.A generic
