@@ -12661,6 +12661,11 @@ components:
             - '67890'
       required:
         - tickets
+    CommandReleaseAddTicketsRequest:
+      allOf:
+        - $ref: '#/components/schemas/CommandReleaseTicketsRequest'
+        - type: object
+          properties: {}
     CommandReleaseDependenciesRequest:
       type: object
       properties:
@@ -12703,6 +12708,11 @@ components:
             - '67890'
       required:
         - teamspaces
+    CommandReleaseAddTeamspacesRequest:
+      allOf:
+        - $ref: '#/components/schemas/CommandReleaseTeamspacesRequest'
+        - type: object
+          properties: {}
     CommandTeamspaceCompact:
       description: >-
         A *teamspace* is where a software team plans and tracks its work in
@@ -18476,7 +18486,7 @@ paths:
               type: object
               properties:
                 data:
-                  $ref: '#/components/schemas/CommandReleaseTicketsRequest'
+                  $ref: '#/components/schemas/CommandReleaseAddTicketsRequest'
       responses:
         200:
           description: Successfully added the tickets to the release.
@@ -18696,7 +18706,7 @@ paths:
               type: object
               properties:
                 data:
-                  $ref: '#/components/schemas/CommandReleaseTeamspacesRequest'
+                  $ref: '#/components/schemas/CommandReleaseAddTeamspacesRequest'
       responses:
         200:
           description: Successfully linked the release to the teamspaces.
@@ -18730,7 +18740,7 @@ paths:
       description: |-
         <b>Required scope: </b><code>command_releases:write</code>
 
-        Unlinks the release from teamspaces. Unlinking needs edit access to the release and to each teamspace. It also removes that teamspace's tickets from the release; the tickets stay in their teamspace. Teamspaces that aren't linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.
+        Unlinks the release from teamspaces. Unlinking needs admin access to the release and edit access to each teamspace. It also removes that teamspace's tickets from the release; the tickets stay in their teamspace. Teamspaces that aren't linked are ignored. The gid of a project that isn't a release returns 404. Returns the full record of the release.
       tags:
         - Command Releases
       operationId: removeCommandReleaseTeamspaces
