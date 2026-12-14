@@ -1209,6 +1209,17 @@ components:
         type: string
       example: '12345'
       x-env-variable: budget
+    client_path_gid:
+      name: client_gid
+      in: path
+      description: >-
+        Globally unique identifier for the Client Management client. This is
+        the gid of the portfolio behind the client.
+      required: true
+      schema:
+        type: string
+      example: '321654'
+      x-env-variable: client
     custom_field_path_gid:
       name: custom_field_gid
       in: path
