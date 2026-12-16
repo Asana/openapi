@@ -81857,6 +81857,7 @@ paths:
       summary: Get a status update
       description: >-
         Returns the complete record for a single status update.
+        When requested, `html_text` includes tables and their cell contents as HTML.
       tags:
         - Status updates
       operationId: getStatus
@@ -81975,6 +81976,7 @@ paths:
       summary: Get status updates from an object
       description: >-
         Returns the compact status update records for all updates on the object.
+        When requested, `html_text` includes tables and their cell contents as HTML.
       tags:
         - Status updates
       operationId: getStatusesForObject
