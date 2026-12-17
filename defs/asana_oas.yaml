@@ -9827,6 +9827,16 @@ components:
             or the gid of a user.
           type: string
           example: '12345'
+        is_admin:
+          description: >-
+            Whether the user should be a team admin. Sets team adminship when
+            adding a new member or upgrading a limited-access member, and grants
+            (`true`) or revokes (`false`) adminship for an existing full member.
+            When omitted, new members are added as non-admins and an existing
+            member's admin status is unchanged. Only supported for teams in
+            organizations.
+          type: boolean
+          example: true
     TeamBase:
       $ref: '#/components/schemas/TeamCompact'
     TeamCompact:
