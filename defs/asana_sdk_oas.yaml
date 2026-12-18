@@ -10179,7 +10179,7 @@ components:
             An existing enum option within this custom field
             before which the new enum option should be
             inserted. Cannot be provided together with
-            after_enum_option.
+            insert_after.
           example: '12345'
         insert_after:
           type: string
@@ -10187,9 +10187,11 @@ components:
             An existing enum option within this custom field
             after which the new enum option should be inserted.
             Cannot be provided together with
-            before_enum_option.
+            insert_before.
           example: '12345'
       x-docs-overrides: *id004
+      required:
+        - name
     Error:
       type: object
       properties:
@@ -10657,8 +10659,7 @@ components:
             - number
         precision:
           description: >-
-            *Conditional*. Only relevant for goal metrics of type `Number`. This field
-            dictates the number of places after the decimal to round to, i.e.
+            The number of places after the decimal to round to, i.e.
             0 is integer values, 1 rounds to the nearest tenth, and so on.
             Must be between 0 and 6, inclusive.
 
@@ -10677,27 +10678,34 @@ components:
             - percentage
         currency_code:
           description: >-
-            ISO 4217 currency code to format this custom field. This will be
-            null if the `unit` is not `currency`.
+            *Conditional*. ISO 4217 currency code to format this goal metric.
+            Required when `unit` is `currency`. This will be null if the
+            `unit` is not `currency`.
           type: string
           nullable: true
           example: EUR
         initial_number_value:
           description: >-
-            This number is the start value of a goal metric of
-            type number.
+            *Conditional*. This number is the start value of a goal metric of
+            type number. Required when setting a metric whose
+            `progress_source` is `manual` (the default) or `external`, and
+            must be omitted for other progress sources.
           type: number
           example: 5.2
         target_number_value:
           description: >-
-            This number is the end value of a goal metric of
+            *Conditional*. This number is the end value of a goal metric of
             type number. This number cannot equal `initial_number_value`.
+            Required when setting a metric whose `progress_source` is
+            `manual` (the default) or `external`, and must be omitted for
+            other progress sources.
           type: number
           example: 10.2
         current_number_value:
           description: >-
-            This number is the current value of a goal metric of
-            type number.
+            *Conditional*. This number is the current value of a goal metric
+            of type number. When setting a metric, it must be omitted unless
+            `progress_source` is `manual` (the default) or `external`.
           type: number
           example: 8.12
         current_display_value:
@@ -10836,8 +10844,7 @@ components:
             - number
         precision:
           description: >-
-            *Conditional*. Only relevant for goal metrics of type `Number`. This field
-            dictates the number of places after the decimal to round to, i.e.
+            The number of places after the decimal to round to, i.e.
             0 is integer values, 1 rounds to the nearest tenth, and so on.
             Must be between 0 and 6, inclusive.
 
@@ -10856,27 +10863,34 @@ components:
             - percentage
         currency_code:
           description: >-
-            ISO 4217 currency code to format this custom field. This will be
-            null if the `unit` is not `currency`.
+            *Conditional*. ISO 4217 currency code to format this goal metric.
+            Required when `unit` is `currency`. This will be null if the
+            `unit` is not `currency`.
           type: string
           nullable: true
           example: EUR
         initial_number_value:
           description: >-
-            This number is the start value of a goal metric of
-            type number.
+            *Conditional*. This number is the start value of a goal metric of
+            type number. Required when setting a metric whose
+            `progress_source` is `manual` (the default) or `external`, and
+            must be omitted for other progress sources.
           type: number
           example: 5.2
         target_number_value:
           description: >-
-            This number is the end value of a goal metric of
+            *Conditional*. This number is the end value of a goal metric of
             type number. This number cannot equal `initial_number_value`.
+            Required when setting a metric whose `progress_source` is
+            `manual` (the default) or `external`, and must be omitted for
+            other progress sources.
           type: number
           example: 10.2
         current_number_value:
           description: >-
-            This number is the current value of a goal metric of
-            type number.
+            *Conditional*. This number is the current value of a goal metric
+            of type number. When setting a metric, it must be omitted unless
+            `progress_source` is `manual` (the default) or `external`.
           type: number
           example: 8.12
         current_display_value:
@@ -10910,6 +10924,9 @@ components:
             If false, we treat all supporting objects as equally weighted
           type: boolean
           example: false
+      required:
+        - precision
+        - unit
     GoalRemoveSubgoalRequest:
       type: object
       required:
@@ -11523,9 +11540,7 @@ components:
                 - number
             precision:
               description: >-
-                *Conditional*. Only relevant for goal metrics of type `Number`. This
-                field
-                dictates the number of places after the decimal to round to, i.e.
+                The number of places after the decimal to round to, i.e.
                 0 is integer values, 1 rounds to the nearest tenth, and so on.
                 Must be between 0 and 6, inclusive.
 
@@ -11544,27 +11559,34 @@ components:
                 - percentage
             currency_code:
               description: >-
-                ISO 4217 currency code to format this custom field. This will be
-                null if the `unit` is not `currency`.
+                *Conditional*. ISO 4217 currency code to format this goal metric.
+                Required when `unit` is `currency`. This will be null if the
+                `unit` is not `currency`.
               type: string
               nullable: true
               example: EUR
             initial_number_value:
               description: >-
-                This number is the start value of a goal metric of
-                type number.
+                *Conditional*. This number is the start value of a goal metric of
+                type number. Required when setting a metric whose
+                `progress_source` is `manual` (the default) or `external`, and
+                must be omitted for other progress sources.
               type: number
               example: 5.2
             target_number_value:
               description: >-
-                This number is the end value of a goal metric of
+                *Conditional*. This number is the end value of a goal metric of
                 type number. This number cannot equal `initial_number_value`.
+                Required when setting a metric whose `progress_source` is
+                `manual` (the default) or `external`, and must be omitted for
+                other progress sources.
               type: number
               example: 10.2
             current_number_value:
               description: >-
-                This number is the current value of a goal metric of
-                type number.
+                *Conditional*. This number is the current value of a goal metric
+                of type number. When setting a metric, it must be omitted unless
+                `progress_source` is `manual` (the default) or `external`.
               type: number
               example: 8.12
             current_display_value:
@@ -26199,9 +26221,9 @@ components:
           example: '12345'
         team:
           description: >-
-            *Deprecated:* The team to share this project with is deprecated.
-            Use `POST /memberships` with `{ parent: project, member: team }`
-            to share a project with a team after creation.
+            *Deprecated:* The team to assign this project to. To share a
+            project with a team, use `POST /memberships` with
+            `{ parent: project, member: team }`.
           deprecated: true
           type: string
           example: '12345'
@@ -43603,7 +43625,11 @@ components:
           readOnly: false
           x-env-variable: true
           description: >-
-            Gid of a task.
+            Gid of a task. When creating a task, the new task becomes a
+            subtask of this parent. To change or remove an existing task's
+            parent, use [setParentForTask](/reference/setparentfortask):
+            updateTask accepts only the task's current parent and returns
+            `400 Bad Request` for any other value.
           example: '12345'
           nullable: true
       x-docs-overrides: *id016
@@ -44278,7 +44304,11 @@ components:
           readOnly: false
           x-env-variable: true
           description: >-
-            Gid of a task.
+            Gid of a task. When creating a task, the new task becomes a
+            subtask of this parent. To change or remove an existing task's
+            parent, use [setParentForTask](/reference/setparentfortask):
+            updateTask accepts only the task's current parent and returns
+            `400 Bad Request` for any other value.
           example: '12345'
           nullable: true
         followers:
@@ -44996,7 +45026,11 @@ components:
           readOnly: false
           x-env-variable: true
           description: >-
-            Gid of a task.
+            Gid of a task. When creating a task, the new task becomes a
+            subtask of this parent. To change or remove an existing task's
+            parent, use [setParentForTask](/reference/setparentfortask):
+            updateTask accepts only the task's current parent and returns
+            `400 Bad Request` for any other value.
           example: '12345'
           nullable: true
       x-docs-overrides: *id016
@@ -46896,20 +46930,27 @@ components:
       properties:
         parent:
           description: >-
-            The new parent of the task, or `null` for no parent.
+            The new parent of the task, or JSON `null` to remove the task's
+            current parent. This property is required, including when its value
+            is `null`.
           type: string
+          nullable: true
           example: '987654'
         insert_after:
           description: >-
-            A subtask of the parent to insert the task after, or `null` to
-            insert at the beginning of the list.
+            A subtask of the parent to insert the task after, or JSON `null` to
+            insert at the beginning of the list. Cannot be provided together
+            with `insert_before`, even when either value is `null`.
           type: string
-          example: 'null'
+          nullable: true
+          example: '124816'
         insert_before:
           description: >-
-            A subtask of the parent to insert the task before, or `null` to
-            insert at the end of the list.
+            A subtask of the parent to insert the task before, or JSON `null` to
+            insert at the end of the list. Cannot be provided together with
+            `insert_after`, even when either value is `null`.
           type: string
+          nullable: true
           example: '124816'
       required:
         - parent
@@ -66212,7 +66253,9 @@ paths:
           style: form
           explode: false
       requestBody:
-        description: The enum option object to create.
+        description: >-
+          The enum option object to create. A request body with `data.name` is
+          required.
         content:
           application/json; charset=UTF-8:
             schema:
@@ -74516,22 +74559,20 @@ paths:
 
         Create a new project in a workspace or team.
 
-        Every project is required to be created in a specific workspace or
-        organization, and this cannot be changed once set. Note that you can use
-        the `workspace` parameter regardless of whether or not it is an
-        organization.
+        Specify `workspace`, `team` or both. You can omit `team` when you
+        specify `workspace`, including in organizations. If you specify both,
+        the team must belong to the workspace. You cannot change the project's
+        workspace after creation.
 
-        If the workspace for your project is an organization, you must also
-        supply a `team` to share the project with.
+        Setting `team` assigns the project to that team. Access depends on
+        `privacy_setting` and project memberships.
 
         Returns the full record of the newly created project.
 
         **Deprecation notice:** The `team` parameter and the `private_to_team`
-        value for `privacy_setting` are deprecated. When either is included in
-        the request, the `Asana-Change` response header will indicate an affected
-        deprecation. Clients should switch to using `POST /memberships` with
-        `{ parent: project, member: team }` to share a project with a team after
-        creation.
+        value for `privacy_setting` are deprecated. Clients should switch to using
+        `POST /memberships` with `{ parent: project, member: team }` to share a
+        project with a team after creation.
       tags:
         - Projects
       operationId: createProject
@@ -76284,7 +76325,12 @@ paths:
       description: |-
         <b>Required scope: </b><code>projects:write</code>
 
-        Creates a project shared with the given team.
+        Creates a project in the given team, in the team's workspace or
+        organization.
+
+        Access is controlled separately, by `privacy_setting` and project
+        memberships. To share the project with a team, use `POST /memberships`
+        with `{ parent: project, member: team }`.
 
         Returns the full record of the newly created project.
       tags:
@@ -76931,8 +76977,10 @@ paths:
 
         Creates a project in the workspace.
 
-        If the workspace for your project is an organization, you must also
-        supply a team to share the project with.
+        A `team` is optional, including in organizations. If you provide one, it
+        must belong to the workspace. Access is controlled separately, by
+        `privacy_setting` and project memberships. To share the project with a
+        team, use `POST /memberships` with `{ parent: project, member: team }`.
 
         Returns the full record of the newly created project.
       tags:
@@ -94266,13 +94314,34 @@ paths:
       description: |-
         <b>Required scope: </b><code>time_tracking_entries:read</code>
 
-        Returns time tracking entries for a given task.
+        Returns time tracking entries for a given task. Use `entered_on_start_date`
+        and `entered_on_end_date` to limit the results to a date range.
+
+        To filter a task's entries by attributed project, portfolio or user, use
+        [Get multiple time tracking entries](/reference/gettimetrackingentries)
+        with the `task` parameter.
       tags:
         - Time tracking entries
       operationId: getTimeTrackingEntriesForTask
       parameters:
         - $ref: '#/components/parameters/limit'
         - $ref: '#/components/parameters/offset'
+        - name: entered_on_start_date
+          in: query
+          description: >-
+            Only return entries entered on or after this date.
+          schema:
+            type: string
+            format: date
+          example: '2025-01-01'
+        - name: entered_on_end_date
+          in: query
+          description: >-
+            Only return entries entered on or before this date.
+          schema:
+            type: string
+            format: date
+          example: '2025-12-31'
         - name: opt_fields
           in: query
           description: This endpoint returns a resource which excludes some properties
