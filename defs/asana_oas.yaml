@@ -8634,6 +8634,11 @@ components:
         - $ref: '#/components/schemas/TableBase'
         - type: object
           properties:
+            archived:
+              description: True if the table is archived, false if not.
+              type: boolean
+              readOnly: true
+              example: false
             modified_at:
               description: The time at which this table was last modified.
               type: string
@@ -56455,6 +56460,7 @@ paths:
             guide](/docs/inputoutput-options#selecting-nested-fields).
           required: false
           example:
+            - archived
             - created_at
             - custom_field_settings
             - custom_field_settings.custom_field
@@ -56498,6 +56504,7 @@ paths:
             items:
               type: string
               enum:
+                - archived
                 - created_at
                 - custom_field_settings
                 - custom_field_settings.custom_field
@@ -56643,6 +56650,7 @@ paths:
             guide](/docs/inputoutput-options#selecting-nested-fields).
           required: false
           example:
+            - archived
             - created_at
             - custom_field_settings
             - custom_field_settings.custom_field
@@ -56683,6 +56691,7 @@ paths:
             items:
               type: string
               enum:
+                - archived
                 - created_at
                 - custom_field_settings
                 - custom_field_settings.custom_field
@@ -56825,6 +56834,7 @@ paths:
             guide](/docs/inputoutput-options#selecting-nested-fields).
           required: false
           example:
+            - archived
             - created_at
             - custom_field_settings
             - custom_field_settings.custom_field
@@ -56865,6 +56875,7 @@ paths:
             items:
               type: string
               enum:
+                - archived
                 - created_at
                 - custom_field_settings
                 - custom_field_settings.custom_field
@@ -56997,6 +57008,7 @@ paths:
             guide](/docs/inputoutput-options#selecting-nested-fields).
           required: false
           example:
+            - archived
             - created_at
             - custom_field_settings
             - custom_field_settings.custom_field
@@ -57037,6 +57049,7 @@ paths:
             items:
               type: string
               enum:
+                - archived
                 - created_at
                 - custom_field_settings
                 - custom_field_settings.custom_field
