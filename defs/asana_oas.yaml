@@ -26759,6 +26759,21 @@ paths:
         <b>Required scope: </b><code>goals:read</code>
 
         Returns compact goal records.
+
+        Specify one of these contexts:
+
+        - `portfolio`: goals supported by the portfolio.
+        - `project`: goals supported by the project.
+        - `team`: goals associated with the team. You can also specify
+          `time_periods`. `is_workspace_level=true` cannot be combined with
+          `team`.
+        - `workspace`: goals in the workspace. You can also specify
+          `time_periods` and `is_workspace_level`.
+
+        Specify only one of `portfolio` and `project`. When either is
+        specified, the other filters are ignored. When `team` is specified,
+        `workspace` is ignored. A request without any of these contexts returns
+        `400 Bad Request`.
       tags:
         - Goals
       operationId: getGoals
@@ -27244,6 +27259,10 @@ paths:
       summary: Create a goal
       description: |-
         Creates a new goal in a workspace or team.
+
+        You must specify `workspace`, `team` or both. If you specify both, the
+        team must belong to the workspace. A request with neither returns
+        `400 Bad Request`. You must also specify a `time_period`.
 
         Returns the full record of the newly created goal.
       tags:
@@ -32288,9 +32307,21 @@ paths:
       - $ref: '#/components/parameters/offset'
     get:
       summary: Get multiple portfolio memberships
-      description: >-
-        Returns a list of portfolio memberships in compact representation. You must
-        specify `portfolio`, `portfolio` and `user`, or `workspace` and `user`.
+      description: |-
+        Returns a list of portfolio memberships in compact representation.
+
+        Specify one of these combinations:
+
+        - `portfolio`: all memberships of the portfolio.
+        - `portfolio` and `user`: the user's membership in the portfolio, if
+          any.
+        - `workspace` and `user`: the user's portfolio memberships in the
+          workspace.
+
+        When `portfolio` is specified, `workspace` is ignored. A request with
+        only `workspace`, or only `user`, returns `400 Bad Request`. To list a
+        portfolio's memberships, you can also use
+        [Get memberships from a portfolio](/reference/getportfoliomembershipsforportfolio).
       tags:
         - Portfolio memberships
       operationId: getPortfolioMemberships
@@ -52800,6 +52831,12 @@ paths:
         </table>
 
         Returns the full record for a single story.
+
+        This endpoint does not return stories on goals. A request for a goal
+        story returns `404 Not Found`, even when the story appears in the goal's
+        feed. To read a goal story, list the goal's stories with
+        [Get stories from a goal](/reference/getstoriesforgoal) and match the
+        story's `gid`.
       tags:
         - Stories
       operationId: getStory
@@ -56071,7 +56108,12 @@ paths:
         stories to be created. The comment will be authored by the currently
         authenticated user, and timestamped when the server receives the request.
 
-        Returns the full record for the new story added to the goal.
+        Returns the full record for the new story added to the goal, so no
+        further request is needed to read it. The story cannot be retrieved
+        later with [Get a story](/reference/getstory); to read it again, list
+        the goal's stories with
+        [Get stories from a goal](/reference/getstoriesforgoal) and match the
+        story's `gid`.
       tags:
         - Stories
       operationId: createStoryForGoal
@@ -60025,9 +60067,27 @@ paths:
       description: |-
         <b>Required scope: </b><code>tasks:read</code>
 
-        Returns the compact task records for some filtered set of tasks. Use one or more of the parameters provided to filter the tasks returned. You must specify a `project` or `tag` if you do not specify `assignee` and `workspace`.
+        Returns the compact task records for some filtered set of tasks.
 
-        For more complex task retrieval, use [workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
+        Specify exactly one of these filters:
+
+        - `project`: tasks in the project.
+        - `section`: tasks in the section.
+        - `assignee` and `workspace` together: tasks assigned to the user in the
+          workspace.
+
+        These filters cannot be combined. For example, a request with
+        `project`, `assignee` and `workspace` returns `400 Bad Request`. The
+        `completed_since`, `modified_since` and `custom_type` parameters can be
+        added to any of these filters.
+
+        To list the tasks for a tag or a user task list, use
+        [Get tasks from a tag](/reference/gettasksfortag) or
+        [Get tasks from a user task list](/reference/gettasksforusertasklist).
+
+        To combine conditions, such as tasks assigned to a user within a
+        project, use
+        [workspaces/{workspace_gid}/tasks/search](/reference/searchtasksforworkspace).
       tags:
         - Tasks
       operationId: getTasks
@@ -60037,8 +60097,7 @@ paths:
         - name: assignee
           in: query
           description: >-
-            The assignee to filter tasks on. If searching for unassigned tasks, assignee.any
-            = null can be specified.
+            The assignee to filter tasks on.
 
             *Note: If you specify `assignee`, you must also specify the
             `workspace` to filter on.*
@@ -60050,6 +60109,9 @@ paths:
           in: query
           description: >-
             The project to filter tasks on.
+
+            *Note: `project` cannot be combined with `section`, `assignee` or
+            `workspace`.*
           schema:
             type: string
           example: '321654'
@@ -60058,6 +60120,9 @@ paths:
           in: query
           description: >-
             The section to filter tasks on.
+
+            *Note: `section` cannot be combined with `project`, `assignee` or
+            `workspace`.*
           schema:
             type: string
           example: '321654'
@@ -75472,8 +75537,23 @@ paths:
       description: |-
         <b>Required scope: </b><code>users:read</code>
 
-        Returns the user records for all users in all workspaces and organizations accessible to the authenticated user. Accepts an optional workspace ID parameter.
-        Results are sorted by user ID.
+        Returns the user records for users accessible to the authenticated
+        user. Results are sorted by user ID.
+
+        Specify `workspace` or `team` to scope the results. If both are
+        specified, `team` takes precedence and the results contain the team's
+        members.
+
+        To paginate with `limit`, you must specify `workspace` or `team`.
+        Otherwise the request returns `400 Bad Request`.
+
+        Without `workspace`, `team` or `limit`, the request returns users from
+        all workspaces and organizations the authenticated user belongs to.
+        When the `cross_workspace_deprecation` change is enabled for the
+        request, for example with the `Asana-Enable` header, and the
+        authenticated user belongs to more than one workspace, this request
+        returns `400 Bad Request` instead. Specify `workspace` or `team` to
+        avoid this.
       tags:
         - Users
       operationId: getUsers
