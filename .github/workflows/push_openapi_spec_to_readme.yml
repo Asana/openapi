@@ -1,21 +1,36 @@
 name: Build and sync docs on pushes to master branch
-
 on:
   push:
     branches:
       - master
-
-defaults:
-  run:
-    shell: bash
-
 permissions:
+  contents: read
   id-token: write
-
+env:
+  README_DOCS_MANIFEST: docs/manifest.json
+concurrency:
+  group: readme-live-api-reference
+  cancel-in-progress: false
 jobs:
-  rdme-openapi-pr:
+  prepare:
     runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.targets.outputs.matrix }}
     steps:
+      - uses: actions/checkout@v5
+      - id: targets
+        run: |
+          matrix=$(python readme_targets.py)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - name: Check out repo 📚
+        uses: actions/checkout@v5
       - name: Authenticate to AWS
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -25,11 +40,7 @@ jobs:
         uses: aws-actions/aws-secretsmanager-get-secrets@v2
         with:
           secret-ids: README_API,readme_api_key
-          # readme_api_key secret is stored as {key:"***..."}.
-          # GitHub Actions environment variable name is README_API so to access "key" from the json we can use README_API_KEY
           parse-json-secrets: true
-      - name: Check out repo 📚
-        uses: actions/checkout@v5
       - name: Set up Python 🐍
         uses: actions/setup-python@v5
         with:
@@ -39,9 +50,14 @@ jobs:
           python -m pip install --upgrade pip
           pip install pyyaml
       - name: Convert YAML to JSON 🔄
-        run: python convert_yaml_to_json.py
+        id: convert
+        env:
+          SPEC_FILE: ${{ matrix.spec }}
+        run: |
+          python convert_yaml_to_json.py "$SPEC_FILE"
+          echo "spec=${SPEC_FILE%.*}.json" >> "$GITHUB_OUTPUT"
       - name: Run `openapi` command 🚀
         uses: readmeio/rdme@v10
         with:
           # id is the id of the API definition
-          rdme: openapi upload defs/asana_oas.json --key=${{ env.README_API_KEY }} --slug=asana
+          rdme: openapi upload ${{ steps.convert.outputs.spec }} --key=${{ env.README_API_KEY }} --slug=${{ matrix.slug }}
