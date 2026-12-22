@@ -1176,6 +1176,17 @@ components:
         type: string
       example: '321654'
       x-env-variable: client
+    contact_path_gid:
+      name: contact_gid
+      in: path
+      description: >-
+        Globally unique identifier for the Client Management contact. This is
+        the gid of the record behind the contact.
+      required: true
+      schema:
+        type: string
+      example: '654321'
+      x-env-variable: contact
     custom_field_path_gid:
       name: custom_field_gid
       in: path
