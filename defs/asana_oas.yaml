@@ -11748,6 +11748,15 @@ components:
                   description: Controls whether users with this role can create projects
                   type: boolean
                   example: true
+                project_deletion_policy:
+                  description: Determines what projects users with this role are allowed
+                    to delete
+                  type: string
+                  enum:
+                    - all
+                    - owned
+                    - none
+                  example: all
                 create_read_only_link:
                   description: Controls whether users with this role can create read-only
                     links
@@ -11762,6 +11771,15 @@ components:
                     teams
                   type: boolean
                   example: true
+                team_deletion_policy:
+                  description: Determines what teams users with this role are allowed
+                    to delete
+                  type: string
+                  enum:
+                    - all
+                    - owned
+                    - none
+                  example: all
                 view_shared_with_org_projects:
                   description: Controls whether users with this role can view projects
                     shared with the organization
@@ -49858,11 +49876,13 @@ paths:
             - permissions.import_data
             - permissions.manage_roles
             - permissions.proactive_ai
+            - permissions.project_deletion_policy
             - permissions.share_goal_with_domain
             - permissions.share_portfolios_with_org
             - permissions.share_teams_with_org
             - permissions.standard_ai
             - permissions.task_deletion_policy
+            - permissions.team_deletion_policy
             - permissions.upload_attachments
             - permissions.view_public_teams
             - permissions.view_shared_with_org_portfolios
@@ -49902,11 +49922,13 @@ paths:
                 - permissions.import_data
                 - permissions.manage_roles
                 - permissions.proactive_ai
+                - permissions.project_deletion_policy
                 - permissions.share_goal_with_domain
                 - permissions.share_portfolios_with_org
                 - permissions.share_teams_with_org
                 - permissions.standard_ai
                 - permissions.task_deletion_policy
+                - permissions.team_deletion_policy
                 - permissions.upload_attachments
                 - permissions.view_public_teams
                 - permissions.view_shared_with_org_portfolios
@@ -50041,11 +50063,13 @@ paths:
             - permissions.import_data
             - permissions.manage_roles
             - permissions.proactive_ai
+            - permissions.project_deletion_policy
             - permissions.share_goal_with_domain
             - permissions.share_portfolios_with_org
             - permissions.share_teams_with_org
             - permissions.standard_ai
             - permissions.task_deletion_policy
+            - permissions.team_deletion_policy
             - permissions.upload_attachments
             - permissions.view_public_teams
             - permissions.view_shared_with_org_portfolios
@@ -50082,11 +50106,13 @@ paths:
                 - permissions.import_data
                 - permissions.manage_roles
                 - permissions.proactive_ai
+                - permissions.project_deletion_policy
                 - permissions.share_goal_with_domain
                 - permissions.share_portfolios_with_org
                 - permissions.share_teams_with_org
                 - permissions.standard_ai
                 - permissions.task_deletion_policy
+                - permissions.team_deletion_policy
                 - permissions.upload_attachments
                 - permissions.view_public_teams
                 - permissions.view_shared_with_org_portfolios
@@ -50223,11 +50249,13 @@ paths:
             - permissions.import_data
             - permissions.manage_roles
             - permissions.proactive_ai
+            - permissions.project_deletion_policy
             - permissions.share_goal_with_domain
             - permissions.share_portfolios_with_org
             - permissions.share_teams_with_org
             - permissions.standard_ai
             - permissions.task_deletion_policy
+            - permissions.team_deletion_policy
             - permissions.upload_attachments
             - permissions.view_public_teams
             - permissions.view_shared_with_org_portfolios
@@ -50264,11 +50292,13 @@ paths:
                 - permissions.import_data
                 - permissions.manage_roles
                 - permissions.proactive_ai
+                - permissions.project_deletion_policy
                 - permissions.share_goal_with_domain
                 - permissions.share_portfolios_with_org
                 - permissions.share_teams_with_org
                 - permissions.standard_ai
                 - permissions.task_deletion_policy
+                - permissions.team_deletion_policy
                 - permissions.upload_attachments
                 - permissions.view_public_teams
                 - permissions.view_shared_with_org_portfolios
@@ -50391,11 +50421,13 @@ paths:
             - permissions.import_data
             - permissions.manage_roles
             - permissions.proactive_ai
+            - permissions.project_deletion_policy
             - permissions.share_goal_with_domain
             - permissions.share_portfolios_with_org
             - permissions.share_teams_with_org
             - permissions.standard_ai
             - permissions.task_deletion_policy
+            - permissions.team_deletion_policy
             - permissions.upload_attachments
             - permissions.view_public_teams
             - permissions.view_shared_with_org_portfolios
@@ -50432,11 +50464,13 @@ paths:
                 - permissions.import_data
                 - permissions.manage_roles
                 - permissions.proactive_ai
+                - permissions.project_deletion_policy
                 - permissions.share_goal_with_domain
                 - permissions.share_portfolios_with_org
                 - permissions.share_teams_with_org
                 - permissions.standard_ai
                 - permissions.task_deletion_policy
+                - permissions.team_deletion_policy
                 - permissions.upload_attachments
                 - permissions.view_public_teams
                 - permissions.view_shared_with_org_portfolios
