@@ -97023,7 +97023,9 @@ paths:
       - $ref: '#/components/parameters/workspace_membership_path_gid'
     get:
       summary: Get a workspace membership
-      description: >-
+      description: |-
+        <b>Required scope: </b><code>workspace_memberships:read</code>
+
         Returns the complete workspace record for a single workspace membership.
       tags:
         - Workspace memberships
@@ -97090,6 +97092,9 @@ paths:
           $ref: '#/components/responses/NotFound'
         500:
           $ref: '#/components/responses/InternalServerError'
+      security:
+        - oauth2:
+            - workspace_memberships:read
   /users/{user_gid}/workspace_memberships:
     parameters:
       - $ref: '#/components/parameters/user_path_gid'
@@ -97097,7 +97102,9 @@ paths:
       - $ref: '#/components/parameters/offset'
     get:
       summary: Get workspace memberships for a user
-      description: >-
+      description: |-
+        <b>Required scope: </b><code>workspace_memberships:read</code>
+
         Returns the compact workspace membership records for the user.
       tags:
         - Workspace memberships
@@ -97170,6 +97177,9 @@ paths:
           $ref: '#/components/responses/NotFound'
         500:
           $ref: '#/components/responses/InternalServerError'
+      security:
+        - oauth2:
+            - workspace_memberships:read
   /workspaces/{workspace_gid}/workspace_memberships:
     parameters:
       - $ref: '#/components/parameters/workspace_path_gid'
@@ -97178,7 +97188,9 @@ paths:
       - $ref: '#/components/parameters/offset'
     get:
       summary: Get the workspace memberships for a workspace
-      description: >-
+      description: |-
+        <b>Required scope: </b><code>workspace_memberships:read</code>
+
         Returns the compact workspace membership records for the workspace.
       tags:
         - Workspace memberships
@@ -97241,6 +97253,9 @@ paths:
       responses:
         200:
           $ref: '#/components/responses/WorkspaceMembershipResponseArray'
+      security:
+        - oauth2:
+            - workspace_memberships:read
   /workspaces:
     parameters:
       - $ref: '#/components/parameters/limit'

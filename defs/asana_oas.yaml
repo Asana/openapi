@@ -13709,6 +13709,7 @@ components:
             webhooks:read: View access to webhooks
             webhooks:write: Create and modify access to webhooks
             webhooks:delete: Delete access to webhooks
+            workspace_memberships:read: View access to workspace memberships
             workspaces:read: View access to workspaces
             workspaces.typeahead:read: Search workspace resources using typeahead
           x-public-scopes:
@@ -13797,6 +13798,7 @@ components:
             webhooks:read: View access to webhooks
             webhooks:write: Create and modify access to webhooks
             webhooks:delete: Delete access to webhooks
+            workspace_memberships:read: View access to workspace memberships
             workspaces:read: View access to workspaces
             workspaces.typeahead:read: Search workspace resources using typeahead
 paths:
@@ -78493,7 +78495,9 @@ paths:
       - $ref: '#/components/parameters/pretty'
     get:
       summary: Get a workspace membership
-      description: >-
+      description: |-
+        <b>Required scope: </b><code>workspace_memberships:read</code>
+
         Returns the complete workspace record for a single workspace membership.
       tags:
         - Workspace memberships
@@ -78570,7 +78574,8 @@ paths:
           $ref: '#/components/responses/InternalServerError'
       security:
         - personalAccessToken: []
-        - oauth2: []
+        - oauth2:
+            - workspace_memberships:read
       x-readme:
         code-samples:
           - language: java
@@ -78693,7 +78698,9 @@ paths:
       - $ref: '#/components/parameters/offset'
     get:
       summary: Get workspace memberships for a user
-      description: >-
+      description: |-
+        <b>Required scope: </b><code>workspace_memberships:read</code>
+
         Returns the compact workspace membership records for the user.
       tags:
         - Workspace memberships
@@ -78780,7 +78787,8 @@ paths:
           $ref: '#/components/responses/InternalServerError'
       security:
         - personalAccessToken: []
-        - oauth2: []
+        - oauth2:
+            - workspace_memberships:read
       x-readme:
         code-samples:
           - language: java
@@ -78908,7 +78916,9 @@ paths:
       - $ref: '#/components/parameters/offset'
     get:
       summary: Get the workspace memberships for a workspace
-      description: >-
+      description: |-
+        <b>Required scope: </b><code>workspace_memberships:read</code>
+
         Returns the compact workspace membership records for the workspace.
       tags:
         - Workspace memberships
@@ -78985,7 +78995,8 @@ paths:
                     $ref: '#/components/schemas/NextPage'
       security:
         - personalAccessToken: []
-        - oauth2: []
+        - oauth2:
+            - workspace_memberships:read
       x-readme:
         code-samples:
           - language: java
